@@ -1,0 +1,135 @@
+STAGE 15 - THE SPECIAL STAGE: the rotating maze, the slot machine that catches Sonic, the cave's door $FE - and --special-stage
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py   plays Arid Valley act 1 as before.
+
+    python main.py --special-stage              the special stage straight away  (the maze the ROM loads: maze 1)
+    python main.py --special-stage 3            one of the other five mazes (0 ... 5) - your game never shows them, this switch does
+    in the game:   Arid Valley act 1 -> the cave door at ($36A0, $1F0) -> inside the cave, the SECOND door at ($149F, $3F2): UP in front of it
+
+Keys are the level's:  Left / Right (arrows or A / D)  speed Sonic up along the maze and brake him   -   Space / Z / X / C  jump   -   Enter  pauses the stage and its sound.
+
+WHAT YOU ASKED FOR, IN ORDER
+  "add the cave sections"                        DONE  (stage 13)
+  "make sure the sound driver uses asm music"    DONE  (stage 13)
+  "act 2"                                        DONE  (stage 14)
+  "special stage" / "Add special stages please"  DONE THIS STAGE, as far as your asm goes - please read "READ THIS FIRST".
+
+READ THIS FIRST
+  1. NOBODY HAS PLAYED IT WITH HANDS ON A KEYBOARD, AND I COULD NOT COMPARE IT WITH YOUR ROM.  Everything ran against my Pillow stand-in for Pygame (no window, no sound card).
+     I looked at pictures it drew - the maze at several turns, the slot machine, a ring payout, a spike payout - and they look right to me, but how it FEELS (Sonic's speed, how fast the
+     maze turns, the machine's timing) and how it SOUNDS (the entry sound, the song, the sound of every item) is untested.  "Like the asm" means "like what I read in s2.asm".
+  2. ONLY MAZE 1 IS YOUR GAME'S.  S1SS_Load does `moveq #1,d0` - the ROM loads the second maze every time.  The other five are in data/ss and run (all six are tested), but only
+     `--special-stage N` shows them.
+  3. WHAT THE ROM HAS THAT THE PC VERSION DOES NOT: the fade to black on the way in and out (Pal_FadeToBlack is not ported; the 22-frame fade-IN of the stage is), the window of
+     16 x 16 cells and the limit of about 80 sprites (the picture is as wide as the level's - 400 pixels by default - and draws every cell on it), and "no chaos emeralds", the mode the
+     ROM goes on to after the stage (the PC version has no such mode: the cave comes back with the notice "END OF THE DEMO (the PC version just carries on)" and its own song).
+     There is no ring counter on the screen because your asm draws none.
+  4. THE ROM WOULD HANG where the port does not: loading maze 1 again with its emerald already collected makes S1SS_Load loop for ever looking for a cell.  The port takes a collected
+     emerald out of the maze (SpecialStageMode.collected is Emerald_count; nothing shows it yet).
+  5. WHAT GOES IN AND COMES OUT: the rings, Saved_extra_life_flags, the lives and the continues go into the stage and come back (that is how Obj09 and the level use them; there is no
+     continue screen in the PC version, Game.continues just keeps the number), and so does the dice seed (RNG_seed), because the ROM has only one.  That is my reading of the asm, not
+     something I could see happen.
+
+WHAT IS NEW
+  THE DOOR  $FE  (game/objects/cavesegmenter.py, game/world.py, main.py)
+    World.enter_section("special") sets world.special_stage_request; Game.tick_level finishes the level's frame and opens the stage.  The level is not stepped or drawn while the stage
+    runs; when the stage is over the same World goes on from the same frame, Sonic in front of the door and in control, the notice on the screen and the level song started again.
+  THE GAME MODE  GAME_MODE_SPECIAL_STAGE = 2   (main.py: tick_special_stage, open_special_stage, close_special_stage; Game.MODE_TICKS has it)
+    Entry sound ($CA) at once, the song ($89) one frame later, START pauses, the stage's own pad (a button that is still down - Up at the door - is not a new press).
+  THE RULES  (game/special/stage.py - no pygame in it; every number has its asm label next to it)
+    The maze: 64 x 64 cells of 24 pixels in a 128 x 128 map that turns around Sonic.  Obj09: walking ($C a frame up to $800, braking $40), the jump ($680), gravity ($2A towards the
+    bottom of the SCREEN at any angle), the 2 x 2 cell probe, the item cell, rings (the 50th = a continue, the 100th and the 200th = a life), 1UPs, emeralds, GOAL (the maze speeds
+    up, the stage ends 155 frames later, 157 if the maze was turning the other way), bumpers ($700), UP / DOWN / R blocks (30-frame cooldowns), ghost blocks and their switch, glass
+    (four touches), the 32 animation slots, the sliding wall colours, the 22-frame fade-in, the clouds.
+  THE SLOT MACHINE  (game/special/slots.py)
+    The cage catches Sonic within 24 pixels (when he is free and the machine is idle), the maze turns 16 times as fast, three reels spin and stop one by one, the pay is worked out
+    from the three pictures (the pay table, pairs, bars 2 each, the JACKPOT x4 / x2 cases), rings fly in from a circle one every other frame - or, for the Eggman picture, 100 spikes
+    that take a ring each - and when the maze is lined up Sonic is let go and the maze turns the other way.  The first 74 of the 256 dice values pick a result from the ROM's table.
+  THE PICTURE  (game/special/view.py)   the clouds, the machine's picture, every cell as a sprite put where the maze's angle turns it (S1SS_ShowLayout), Sonic, the cage.
+  THE FILES OF THE STAGE  data/ss/  (20 files)   made from YOUR asm by  python tools/export_special_stage.py "<your Conquest folder>"  - the six mazes (Enigma), the art (Kosinski and
+    Nemesis), the machine's little level, the palette, the item table, the sprite mappings, the start places, the pay / picks / reel tables.  Run it again after you change a maze,
+    a wall colour, a mapping or the item table.  (tools/asmdata.py reads the dc.b / dc.w tables, engine/enigma.py is the Enigma decompressor.)
+  SOUNDS  audio/ids.py  eleven names: enter_ss, ss_music, ss_jump, ss_goal_hit, ss_item, ss_glass, ss_continue, ss_1up, ss_emerald, ss_electric, ss_spike_hit.
+
+NOT DONE / NOT THERE
+  * The level select does not list the special stage (it lists zones).  Use the cave door or --special-stage.
+  * The ROM's fades to black and "no chaos emeralds" (see READ THIS FIRST, 3), and anything that shows the emeralds you have.
+  * Nothing was listened to, nothing was played in a real window, nothing was compared with the ROM (READ THIS FIRST, 1).
+
+THINGS THE ORIGINAL DOES THAT YOU MAY TAKE FOR BUGS - copied on purpose
+  * The cage of maze 1 is at ($430, $580): LoadSlotMechine starts reading SS_SlotMechine_Locs two bytes in, so it is not at ($580, $600), the row the table has for that maze.
+  * UP and DOWN blocks do not change the maze's speed: the lines that did in Sonic 1 are commented out in your asm.  Touching one turns it into the other kind and plays the sound.
+  * A cage that catches Sonic in the machine's first 4 frames (before it has drawn its reels) holds him but does not start the machine (loc_4C026 starts only a machine in state $18).
+    That cannot happen in the real maze, the cage is far from where Sonic starts.
+  * The Eggman picture ($FFFF) throws 100 spikes whatever the player has; a spike takes a ring only if there is one, so with fewer than 100 rings he ends with 0.
+  * Bars pay 2 rings each; some pairs with the JACKPOT picture pay x4 or x2 (the pay table has the numbers; tests/specialstage_checks.py checks all 512 combinations).
+  * Rings fly one every other frame, at most 16 at a time - the limit is never reached (a ring flies 26 frames, a spike 30), so at most 13 rings or 15 spikes are on their way at once.
+
+HOW I CHECKED IT
+  tests/specialstage_checks.py (new): 53 checks, about 50 seconds, plus a random-input run of the real game loop with sound (6 mazes x 2 seeds x 1,000 frames, no crash).
+    * the DATA: six mazes of 64 x 64 with the cell values the asm's item table knows, one emerald each, GOAL blocks, a free start place; the start and cage places; the exporter makes
+      data/ss byte for byte from your asm again (this check runs only when it can find the asm: set CONQUEST_SRC to your Conquest folder, otherwise it says SKIPPED); the arctangent
+      table of Tails.asm is the angles.bin the port reads; the reels' first picture is in the tile table over the level's own art.
+    * SONIC AND THE MAZE, one rule at a time with the numbers of the asm: walking and braking, the jump (not in the air), gravity at every quarter turn, landing and standing on a floor,
+      walls, which of the 256 cell values are solid, rings (the exact 6-frame sparkle), the 50th / 100th / 200th / 999th ring, 1UPs, emeralds, GOAL (155 / 157 frames), ghost blocks,
+      the three block kinds and their cooldowns, bumpers in four directions, glass (the exact picture of every frame), the 32-slot limit, wall colours, the fade, the clouds, the
+      machine picture's 32-pixel steps, and Sonic with the cage's hold on him (the maze turns exactly 16 times as fast).
+    * A SECOND, LITERAL VERSION of Sonic's code (Obj09, items, animation, exit), written as close to the 68000 text as I could - word and long sizes, wrap-around, the asm's addresses -
+      and run next to the real code frame by frame: 102 runs of up to 700 frames in all six mazes (about 61,000 frames), every sound and every kind of item met, the result the same
+      every frame.  A deliberate one-number change in the real code is found by it.  WHAT THIS CAN AND CANNOT FIND: it finds sign, wrap-around and rounding mistakes; it cannot find a
+      place where I read your asm wrongly in the same way both times.  (I also read the Sonic, items, animation, exit and slot machine code against s2.asm line by line TWICE; the
+      second reading found no mismatch.)
+    * THE SLOT MACHINE: the pay for all 512 combinations of pictures, the first 4 frames, the catch window (-$18 ... +$17), 40 whole rounds (the states $C, $10, $18; the rings after =
+      before + what it paid; let go on a lined-up maze with speed (sin, cos) x 4), the pictures in the windows are the ones the pay is worked out from, the first 74 of the 256 dice
+      values give the table's results exactly, the flying objects (26 / 30 frames, one on every odd frame, the angle moving on by $89 / $90), 100 spikes exactly, a cage that is not
+      idle is not started, and **six whole rounds recorded frame by frame** (every variable of the machine, the cage, the flyers, Sonic and the picture queue).  The last one is only a
+      "the same as before" check - it cannot say that the first run was right - but it makes any change to the machine show up.
+    * THE GAME AROUND IT: the picture is a full screen, fades in and changes when the maze turns; all six mazes start, run and draw; the cave door starts the stage with the player's
+      rings, lives and continues and brings them back (and the dice seed), with the notice and the level song; the cave's own two doors, walked into at their real places in the
+      cave level ($FE at ($149F, $3F2) opens the stage 63 frames after UP, $FF says END OF THE DEMO); Enter pauses; a collected emerald is out of the maze the next time;
+      --special-stage; a missing data/ss folder is said and the door gives Sonic back.
+  I BROKE THE NEW CODE ON PURPOSE 56 WAYS, one change at a time in a scratch copy (Sonic's numbers, the collision offsets, the item cell, the animations, the pay, the reels, the
+    flyers, the cage, what comes back from the stage ...), and ran every check: 55 made a check fail; the 56th changes nothing (a >= against a > in the braking code, which give the same number at the exact boundary).  The first round caught only 20 of 43; I wrote checks for the other 23 (that is where the
+    exact-number checks above come from) and found one REAL mistake that way: the machine's first reel pictures were written into the tile table BEFORE the machine's own art, which
+    wiped them out - your ROM does it the other way round (s2.asm 13590).  Fixed, and a check pins the order.  An earlier run of the checks had already found that a missing
+    data/ss/special.json would have CRASHED the cave door instead of giving Sonic back (an exception that nothing caught): fixed too.
+  One full run of every suite of the project, ONE AT A TIME, on the files of the project folder this zip was made from, with OBJ_EDITOR set to the ObjEditorFinal.py you uploaded.
+  Three suites were red in that run for reasons that came with this stage: sound (it did not know the 11 new sound names), level select (it expected two game modes) and zone (it expected no
+  folder in data/ but the zones').  I changed their numbers and ran those three again, with the special stage's own suite, on the final files: ALL PASSED.
+      new:     special stage 53 checks (47 seconds, the random run of the real game loop included)
+      older:   section 20, sandworm 13, act 2 20, asm music 14, level select 19, zone 27, objformat 16, object 154, debug, loader, wide, sprite rotation 11, silhouette 21, band 17,
+               audio 32, sound 32, mp3 35, level editor 11 + its JavaScript suite + 28 in a browser, zone box and PNG export 6, importer 15 + its JavaScript suite + 15 in a browser,
+               the sound recording of the real game loop (2,184 frames, 0 underruns), the level select with the real audio process (a 7.44 second recording, 0 underruns), the random-input run
+               (146 starts, 102,200 frames, 0 crashed, with the sound driver: peak 29,379 of 32,767)
+      physics comparison with your stage 9b zip:  15,000 frames in 10 places, IDENTICAL (the result file of this build and the recorded one have the same md5).
+  After that run I only wrote README.md, CLAUDE.md and this file.
+  NOT checked: how anything SOUNDS (I have no sound card), the game in a real Pygame window (everything ran against my Pillow stand-in), any comparison with your ROM, and nobody has
+  played the stage with hands on the keys.
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Keep yours:
+      assets_custom/     data_custom/     data/ (Objects.edited.bin ...)     levels.py     levels_info.py     config.py     game/objects/__init__.py (your Masher line)
+      (none of these changed in this stage)
+  Merge by hand if you edited the file - the additions are small:
+      main.py            only if you edited it: GAME_MODE_SPECIAL_STAGE = 2 and its row in Game.MODE_TICKS; Game.__init__ gets special_stage=None and a few attributes (search for
+                         "special"); the methods special_stage_mode, open_special_stage, close_special_stage, tick_special_stage; a branch in tick_level and in draw(); the function
+                         special_stage_option and its use in main().
+      game/world.py      one line in __init__ (self.special_stage_request = False) and the "special" branch of enter_section.
+      audio/ids.py       BGM_SPECIAL_STAGE = 0x89, BGM_EMERALD = 0x93, SFX_ELECTRIC = 0xB1, SFX_SS_ITEM = 0xA9, SFX_SS_GLASS = 0xBA, SFX_CONTINUE = 0xBF, SFX_ENTER_SS = 0xCA and the
+                         eleven "ss_..." rows at the end of SOUNDS.
+  New files (nothing of yours is in them):
+      game/special/ (six files)     data/ss/ (20 files)     engine/enigma.py     tools/export_special_stage.py     tools/asmdata.py     tests/specialstage_checks.py     UPDATE_NOTES_stage15.txt
+  Changed:
+      main.py   game/world.py   audio/ids.py   game/objects/cavesegmenter.py (a comment)   README.md   CLAUDE.md
+      tests/section_checks.py (the $FE door is no longer "nowhere to go")   tests/levelselect_checks.py (three game modes)   tests/sound_checks.py (the 11 new names)
+      tests/zone_checks.py (data/ss is a folder that is not a zone)
+  Kept:     UPDATE_NOTES_stage10.txt ... UPDATE_NOTES_stage14.txt
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before; the physics comparison with your stage 9b zip is still IDENTICAL (see above).
+  * UP still held at the cave door does not take Sonic straight back into the stage when it ends: let go of UP first.
+  * The window title says "Conquest - Special stage (Python port)" while the stage runs.
+  * Everything in the stage that has a number has the asm's label next to it in game/special/*.py - search for the label (sub_4BD5A, loc_4C026, Obj09_ChkItems2 ...) to find it.

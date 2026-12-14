@@ -1,0 +1,127 @@
+STAGE 10 - Objects.bin exactly as YOUR EDITOR reads it, a zone table (Arid Valley = zone 0), several scroll codes per stage, three test zones
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py   runs the game as before,   python tools/level_editor.py   starts the level editor.
+
+THE MISTAKE FIRST
+  You were right: the Objects.bin I gave you in stages 9 and 9b was not in your editor's format, and I had told you it was.  I had read your SpritesLoadManager.asm, put a count word
+  in front of the objects and a 15-bit y, and called that "your format" - without ever running one of my files through YOUR editor.  Your ObjEditorFinal.py reads 8 bytes per object from the
+  very first byte and no header, so it showed my first object as a different object and every object after it shifted.  I should have asked for the editor file in stage 9, not guessed.
+
+WHAT CHANGED, IN SHORT
+  1. data/avz/Objects.bin, Objects1.1.bin and Act 2 Objects.bin are in the format of your editor now, and so is everything that reads or writes them (the game, the debug mode's Ctrl+S, tools/show_objects.py).
+  2. A zone table.  levels.py has   ZONES   now: the place in the list is the zone number, Arid Valley is zone 0, every zone has a list of acts.   python main.py --zone 1 --act 1   /   --list.
+  3. Several scroll codes per stage: a table of them in every act, a start code, switching by the camera's x, by code (world.set_background) and by hand (debug mode: B).  The indoor branch of
+     your SwScrl_AVZ is ported (it is the second code of Arid Valley's table).
+  4. Three test zones: 1 "scroll" (four scroll codes that switch as you run), 2 "acts" (two acts that differ), 3 "sandbox" (a flat floor with its own files in data/sandbox/).
+  The physics, the objects, the music and the pictures of Arid Valley are not changed: I recorded the stage 9b folder (extracted fresh from its zip) and this folder for 15,000 frames in 10 places
+  and the two result files are byte for byte the same (below).
+
+THE OBJECT FILE (this is the part you asked about)
+  The layout, taken from the load_layout and save_file of ObjEditorFinal.py:
+      no header
+      per object, 8 bytes:   x word | y word (bits 0-13 = y, bit 15 = mirrored = your editor's "X Flip"; bit 14 is not used) | id word (the object number x 4 = your editor's "Object ID") |
+                             subtype byte | subtype 2 byte (bits 0-6, bit 7 = flipped = "Y Flip")
+      the list ends with one more 8-byte entry whose x is $FFFF.     Save sorts the objects by x (a stable sort); the game's writer does the same.
+  HOW I CHECKED IT THIS TIME:  tests/objformat_checks.py takes the real load_layout and save_file out of your file (it parses the file with Python's ast and runs those two methods as they are; no window opens)
+  and gives them the three files of data/avz:     Objects.bin  146 objects, 1176 bytes      Objects1.1.bin  51 objects, 416 bytes      Act 2 Objects.bin  38 objects, 312 bytes
+  Your editor reads the same objects as the game does, and its Save writes every one of the three files back byte for byte.  A random file made by the game's writer is read and saved by your editor unchanged.
+  The test looks for the editor file next to the project, in tools/, or in the environment variable OBJ_EDITOR (OBJ_EDITOR=C:\path\ObjEditorFinal.py).  Put your copy there and run it on YOUR machine:
+      python tests/objformat_checks.py        (the line "your ObjEditorFinal.py itself ..." is the one that matters; without the editor file it says SKIPPED)
+  The best test is still yours: open data/avz/Objects.bin in your editor, and if you have the Objects.bin files you work on every day, copy one into data/avz/ and play it.
+  python tools/show_objects.py data/avz/Objects.bin  lists a file (--lines 10, --raw adds the 8 bytes of every object so you can compare them with your editor).
+  A file the game cannot use stops the game with a message that names the file and says why (an empty file, a size that is not a multiple of 8, an id that is not a multiple of 4, a y with bit 14 set ...).
+
+  WHAT I CANNOT CHECK - YOUR ROM:  SpritesLoadManager.asm (SpritesLayoutSetup) does   move.w (a0)+,d0   and then   dbf d0   over the 8-byte entries: it starts with a COUNT WORD, and your editor does not write one.
+  So either your build adds it somewhere, or the ROM includes another file, or the asm you gave me is not the one that matches these files.  I followed your editor, because that is the file you showed me working.
+  If your ROM needs the count word in front of the file, it is a one-line change in write_objects (engine/level.py) and in the reader - tell me and I will do it, with the editor's reader as the test again.
+  Also unchanged and unchecked against your ROM: the "flipped" bit.  Your editor says X Flip = bit 15 of y and Y Flip = bit 7 of subtype 2, and that is also what the CODE of GetFlipFlags does (its comments say the opposite).
+  Your editor also writes a file  <name>_scripts.json  next to the .bin (the "script" text of every object).  The game does not read it and does not write it.
+
+  A file of stage 9 / 9b (an Objects.edited.bin that the debug mode's Ctrl+S wrote) has the count word in front.  The game refuses it and says so.   python tools/fix_objects.py FILE   writes FILE.fixed.bin in the right
+  layout (the original is not touched).  It refuses anything that is not such a file, and it never overwrites its input.
+
+ZONES, ACTS AND SCROLL CODES  (README: "Zones, acts and scroll codes" and "The background scroll")
+  python main.py --list                  prints the table
+        0  avz       Arid Valley Zone  (1 act: avz1)         act 1 scroll codes: 0 avz, 1 avz_indoor
+        1  scroll    Test Zone 1 - scroll codes  (1 act: scroll1)       0 avz, 1 avz_indoor, 2 locked, 3 drift
+        2  acts      Test Zone 2 - two acts  (2 acts: acts1, acts2)     act 1: 0 avz, 1 avz_indoor        (act 2 has one code, drift)
+        3  sandbox   Test Zone 3 - sandbox  (1 act: sandbox1)           0 avz, 1 locked
+  python main.py --zone 1 --act 1        plays a zone and an act (the zone as a number or by its key: --zone scroll;  --act left out = 1;  nothing at all = zone 0, Arid Valley)
+  python main.py --level scroll1         the same by name (zone key + act number) - every older command still works
+  Zone 0 is Arid Valley.  Zones 1-3 are test zones: they use Arid Valley's art, so the zip does not grow.
+    zone 1 "scroll"   one stage with FOUR scroll codes: outdoors, the indoor branch of SwScrl_AVZ, "locked" (no parallax), "drift" (every band slides by itself).  Run to the right: the code changes
+                      the moment the camera enters the next row of background_regions.  F1 (debug mode), then B = the next code of the table, Shift+B = the one before.
+    zone 2 "acts"     act 1 is a short level (the camera stops at x $1800); act 2 starts at the far end, plays another song (MusicAVZ11) and has the drift code.
+    zone 3 "sandbox"  a flat floor with ten rings, in its OWN folder (data/sandbox/: Layout.bin, an empty Objects.bin, Rings.bin; python tools/make_sandbox.py writes them).  F1, Tab to the PLACE tool, put
+                      objects in, Ctrl+S: data/sandbox/Objects.edited.bin is a file your editor opens.
+  What a zone / an act has (levels.py): the files, the start, the camera limits, the music, and the scroll codes:
+        backgrounds=["avz", "avz_indoor"]          the table of codes of the stage: number 0, number 1 ...        (the old   background="avz"   still works: a table of one)
+        background_start=1                          which one starts (a number or a name); a restart starts with it again
+        background_regions=[(x from, x to, 0), ...] the camera's x switches the code (the moment it ENTERS a row; inside a row the code you picked by hand stays)
+      In a game object:   self.world.set_background(1)   or   set_background("avz_indoor")     self.world.zone / self.world.act  are Current_Zone / Current_Act.
+  A code of your own: a class in engine/background.py with @register_background("name") (README "Writing a scroll code of your own"), then put "name" in a backgrounds list.
+  A new zone: a folder in data/ with its files, one dict(key=..., name=..., acts=[...]) at the END of ZONES (it gets the next number; the numbers above it never change).  The test zone_checks.py builds one
+  from a copy of data/avz/ and plays it.
+  NOT DONE, and I would rather say it than have you find it:
+    * Arid Valley's Act 2 and the cave section are NOT in the table.  Act 2 loops vertically (AVZBackgroundInit sets Screen_Y_wrap_value and Layout_row_index_mask) and the camera and collision of the port
+      do not wrap yet.  Their data is listed in a comment in levels.py.
+    * The level editor has no zone switcher.  Its page opens the first folder of data/ that has an S3KLVL.ini (avz).  The sandbox has no S3KLVL.ini (I did not want to write one without SonLVL to try it),
+      so the editor does not list it.
+    * A new zone brings its files, music, start, size and scroll codes - not its objects' art or special code (water, bosses).
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Not changed - keep yours:
+      game/objects/__init__.py   (with the Masher import line at the bottom)      config.py      assets_custom/      data_custom/      your own object files in game/objects/
+      data/avz/Objects.edited.bin   a file your Ctrl+S wrote in stage 9 / 9b needs   python tools/fix_objects.py   first (see above).  One of your editor's own files needs nothing.
+  Merge the small places if you edited the file (take mine if you did not):
+      levels.py        CHANGED SHAPE.  The "avz1" entry is now the dict   AVZ_ACT1   at the top, inside a zone table at the bottom.  If you changed lines of avz1 (start, level_size, music, layers ...), make the same
+                       changes in AVZ_ACT1.  An entry of your own (xyz1) becomes one dict(key="xyz", name="...", acts=[ dict(...) ]) at the end of ZONES (README "Adding a zone").
+      main.py          pick_level() and the options (--zone, --act, --level, --list); DEFAULT_LEVEL comes from the table.
+      game/world.py    the scroll codes (ScrollCodes, set_background, next_background, zone / act).      game/debug.py   the B key and Ctrl+S (the editor's layout).
+      engine/level.py  the object section (read_objects, write_objects, why_objects_unusable ... as a whole) and Level.zone / Level.act.
+      engine/background.py   rewritten: the registry works as before (@register_background, make_background; a class of yours keeps working), AvzBackground has class attributes ROW_HEIGHTS / BG_Y_LIMIT now,
+                       and there are AvzIndoorBackground, LockedBackground, DriftBackground and ScrollCodes.
+      levels_info.py   only the first lines (a comment about what the id number is).  Keep yours.
+      tools/level_editor.py   one line: when several entries of levels.py use the same files, the first one wins.      tools/show_objects.py   rewritten for the new layout.
+  NEW:  engine/zones.py   tools/fix_objects.py   tools/make_sandbox.py   data/sandbox/   tests/zone_checks.py and tests/objformat_checks.py (rewritten)   UPDATE_NOTES_stage10.txt
+  REMOVED: UPDATE_NOTES_stage9b.txt (replaced by this file: its description of the object file was wrong; the README keeps what still holds)
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before (Arid Valley Act 1).  The window title shows the level's name.
+  * Arid Valley's table has two codes now.  Number 0 (outdoors) is what plays; number 1 (the indoor branch) is not used by the level yet - the cave is not in this port - but F1, B shows it.
+  * An unknown --zone / --act / --level stops the game before the window opens and prints the table.  A table in levels.py that cannot work (a zone without acts, a code name nobody registered, a region that
+    points outside the table ...) stops it at the start with a message that says which zone and what is wrong.
+  * Sonic and the camera are the same in every zone; only the files, the start, the music and the scroll codes change.
+
+WHAT I COULD NOT TEST
+  * Your ROM and SonLVL on any of this (see "The object file" above - the count word is the open question).
+  * A real Pygame window: everything ran against my Pillow stand-in for pygame, as in all earlier stages.  This stage is mostly file reading and tables; what is drawn is the same code as before.
+    (I cannot run   python main.py --list   with real pygame here - I ran main() with the stand-in; it should be the same on your machine.)
+  * The level editor on the new zones (see above: no zone switcher; the sandbox has no S3KLVL.ini).
+  * Objects of other zones: the only files I have are the three of Arid Valley (21 kinds of object).  The id word is read as "object number x 4" for every file, as your editor shows it, but I have not seen a file with other objects.
+  * The tutorial video you have is out of date for this build: its Objects.bin scenes show the layouts of the earlier stages.  It is being made again; see NEXT.
+
+CHECKS  (run from the project folder; all passed on the final files, one suite at a time)
+  python tests/objformat_checks.py   16 checks   (the layout; your editor's own load_layout / save_file on the shipped files and on random files; fix_objects.py; show_objects.py; the manager)
+  python tests/zone_checks.py        24 checks   (the table, --zone / --act / --level / --list, scroll codes against a line-by-line model of SwScrl_AVZ, regions, set_background, the B key, every level, a new zone, the sandbox)
+  python tests/object_checks.py      154 checks    python tests/debug_checks.py    python tests/loader_checks.py   (5)       python tests/wide_checks.py   (19)
+  python tests/band_checks.py        17            python tests/silhouette_checks.py   21        python tests/sprite_rotation_checks.py   11
+  python tests/sound_checks.py       32            python tests/audio_checks.py   32           python tests/mp3_checks.py   35
+  python tests/leveledit_checks.py   11            python tests/leveledit_js_checks.py   65    python tests/leveledit_browser_checks.py   28
+  python tests/importer_checks.py    15            python tests/importer_js_checks.py    9     python tests/importer_browser_checks.py    13
+  python tests/fuzz_run.py 700 --sound   146 starts, 102,200 frames, 0 runs crashed          python tests/record_run.py   1,730 frames of the real game loop, 0 underruns
+  (after that full run I changed only comments, docstrings and text; the object, debug, loader, objformat and zone suites were run once more on this zip, extracted into an empty folder)
+  I also broke the new code on purpose 17 times (one line each: a wrong shift in the indoor code, regions that fire every frame, > for >=, the editor taking the last match, the zone number swapped with the act ...)
+  and every one of them made a check fail.
+
+THE PHYSICS COMPARISON
+  tests/physics_trace.py recorded the stage 9b folder (extracted from its zip into an empty folder) and this folder: Arid Valley, 1500 frames in each of 10 places, scripted inputs.  The two result files are
+  byte for byte identical (same md5): "IDENTICAL: 15000 frames in 10 places" - every physics number, every live-object count and a picture fingerprint every 30th frame.  That also means the converted Objects.bin
+  files describe exactly the same objects at the same places as the files of stage 9b.
+
+NEXT
+  The tutorial video is made again for this build (the object file in your editor's layout, zones and the table, several scroll codes, editing the background code, turning a sprite).  It comes as a separate file.
+  Tell me if the ROM wants the count word, and which of your own files in data/avz/ the game cannot read - the message names the file and the reason.

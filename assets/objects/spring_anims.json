@@ -1,0 +1,7 @@
+{
+ "_about": "Spring animations (Ani_obj41 in s2.asm ~39983).  'ticks' is how many frames a picture stays (the asm stores delay = ticks - 1).  The bounce is 11 pictures, 1 tick each, then the spring goes back to its idle picture.  'name*N' repeats a picture N times.",
+ "up_idle":      {"ticks": 16, "frames": ["up_0"]},
+ "up_bounce":    {"ticks": 1,  "frames": ["up_1", "up_0*2", "up_2*6", "up_3*2"], "then": "up_idle"},
+ "horiz_idle":   {"ticks": 16, "frames": ["horiz_0"]},
+ "horiz_bounce": {"ticks": 1,  "frames": ["horiz_1", "horiz_0*2", "horiz_2*6", "horiz_3*2"], "then": "horiz_idle"}
+}

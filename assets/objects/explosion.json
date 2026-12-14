@@ -1,0 +1,47 @@
+{
+ "image": "explosion.png",
+ "frames": {
+  "boom_0": {
+   "x": 132,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "ox": 8,
+   "oy": 8
+  },
+  "boom_1": {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 16
+  },
+  "boom_2": {
+   "x": 33,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 16
+  },
+  "boom_3": {
+   "x": 66,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 16
+  },
+  "boom_4": {
+   "x": 99,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 16
+  }
+ },
+ "night_image": "explosion.night.png",
+ "cave_image": "explosion.cave.png"
+}

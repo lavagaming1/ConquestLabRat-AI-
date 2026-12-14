@@ -1,0 +1,60 @@
+{
+  "_how_this_works": [
+    "Each animation is a list of frame names from sonic.json plus how long each frame lasts.",
+    "  frames : names, or 'name*N' for N copies in a row, or {\"frame\": name, \"ticks\": n} for a one-off duration",
+    "  ticks  : game ticks (1/60 s) each frame lasts. The old asm stored 'delay' and showed each frame for delay+1 ticks;",
+    "           the numbers below are already delay+1.",
+    "  loop   : 'repeat' (default) go back to loop_from after the last frame, or 'hold' stay on the last frame",
+    "  loop_from : frame number (after expanding 'name*N') to go back to, default 0",
+    "  then   : name of another animation to switch to after the last frame (instead of looping)",
+    "  speed_driven : true = the Sonic code decides the frame time from his speed (walk/run/roll/push), 'ticks' is only a fallback",
+    "There is no limit on how many frames or animations you add - just add names here and in sonic.json."
+  ],
+
+  "wait": {
+    "ticks": 6,
+    "frames": ["main_00*17", "main_00*4", "main_01*2", "main_00*10",
+               "main_00*16",
+               "main_00*3", "main_01*4", "main_0A*5", "main_02*2", "main_03*2",
+               "main_02*2", "main_03*2", "main_02*2", "main_03*2", "main_02*2", "main_03*2"]
+  },
+  "balance":   {"ticks": 11, "frames": ["main_00", "main_0B", "main_0C"], "loop_from": 1},
+  "balance2":  {"ticks": 11, "frames": ["main_00", "main_0B", "main_0C"], "loop_from": 1},
+  "look_up":   {"ticks": 5,  "frames": ["main_04", "main_04", "main_05"], "loop_from": 2},
+  "duck":      {"ticks": 6,  "frames": ["main_01", "main_0D", "main_0E"], "loop_from": 2},
+  "stop":      {"ticks": 4,  "frames": ["main_07", "main_07", "main_08", "main_09"], "loop_from": 1},
+  "spindash":  {"ticks": 4,  "frames": ["main_28", "main_29", "main_22", "main_23", "main_24", "main_25", "main_26", "main_27"], "loop_from": 2},
+  "laugh":     {"ticks": 7,  "frames": ["main_20", "main_20", "main_21"], "loop_from": 1},
+  "victory":   {"ticks": 7,  "frames": ["main_1E", "main_1E", "main_1F"], "loop_from": 1},
+  "hang":      {"ticks": 9,  "frames": ["main_0F", "main_10", "main_11"]},
+
+  "spring":      {"ticks": 1,  "frames": ["main_06"], "then": "spring_hold"},
+  "spring_hold": {"ticks": 48, "frames": ["main_06", "main_06"], "then": "unfold"},
+  "unfold": {
+    "ticks": 3,
+    "frames": ["roll_1", "roll_2", "roll_3", "roll_4", "roll_5", "trans_06", "trans_07", "trans_08"],
+    "loop": "hold"
+  },
+
+  "curl": {"ticks": 3, "frames": ["trans_00", "trans_01", "trans_02", "trans_02", "trans_03", "trans_04", "trans_05"], "then": "roll"},
+
+  "hurt":   {"ticks": 5,  "frames": ["hurt_1", "hurt_2"]},
+  "death":  {"ticks": 17, "frames": ["death_1"], "loop": "hold"},
+  "death2": {"ticks": 17, "frames": ["death_2"], "loop": "hold"},
+
+  "walk":         {"speed_driven": true, "ticks": 4, "frames": ["walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6"]},
+  "walk_45":      {"speed_driven": true, "ticks": 4, "frames": ["walk45_1", "walk45_2", "walk45_3", "walk45_4", "walk45_5", "walk45_6"]},
+  "walk_90":      {"speed_driven": true, "ticks": 4, "frames": ["walk90_1", "walk90_2", "walk90_3", "walk90_4", "walk90_5", "walk90_6"]},
+  "walk_ceiling": {"speed_driven": true, "ticks": 4, "frames": ["walk45c_1", "walk45c_2", "walk45c_3", "walk45c_4", "walk45c_5", "walk45c_6"]},
+
+  "run":         {"speed_driven": true, "ticks": 2, "frames": ["run_1", "run_2", "run_3", "run_4", "run_1", "run_2"]},
+  "run_45":      {"speed_driven": true, "ticks": 2, "frames": ["run45_1", "run45_2", "run45_3", "run45_4", "run45_1", "run45_2"]},
+  "run_90":      {"speed_driven": true, "ticks": 2, "frames": ["run90_1", "run90_2", "run90_3", "run90_4", "run90_1", "run90_2"]},
+  "run_ceiling": {"speed_driven": true, "ticks": 2, "frames": ["run45c_1", "run45c_2", "run45c_3", "run45c_4", "run45c_1", "run45c_2"]},
+  "super_run":   {"speed_driven": true, "ticks": 2, "frames": ["superrun_1", "superrun_2", "superrun_3", "superrun_4", "superrun_1", "superrun_2"]},
+
+  "roll": {"speed_driven": true, "ticks": 3, "frames": ["roll_1", "roll_2", "roll_3", "roll_4", "roll_5"]},
+  "push": {"speed_driven": true, "ticks": 8, "frames": ["push_1", "push_2", "push_3", "push_4"]},
+
+  "peel_out": {"speed_driven": true, "ticks": 15, "frames": ["peel_1", "peel_2", "peel_3", "peel_4"]}
+}

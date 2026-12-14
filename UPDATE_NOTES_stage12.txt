@@ -1,0 +1,107 @@
+STAGE 12 - a level select inside the game (a game mode that writes (Current_zone).w), and the window titles of zones $04 - $17
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py --level-select   opens the list of zones.   python main.py   plays Arid Valley as before.
+
+WHAT YOU ASKED FOR, AND HOW I READ IT
+  "add level select inside the game like how the original game had (current_zone).w"
+     The original keeps "where am I" in ONE word, (Current_zone).w.  A level select only writes that word and the level mode starts what it says.  The port does the same:
+        game.current_zone  is the word.  The zone is in the HIGH byte, the act in the LOW byte, and the act is counted from 0 like the asm's Current_Act:
+        $0000 = Arid Valley, $0201 = zone 2, act 2 (acts2), $1700 = zone $17 (tango).
+     !! I took that layout from Sonic 2's Current_ZoneAndAct.  You wrote (current_zone).w and I have not seen your hack's code, so if yours lays the word out another way, tell me.
+        It is three small functions in engine/zones.py (zone_word, split_zone_word, level_for_word) and nothing else knows it.
+     Your objects can read the word:  world.zone_and_act   (world.zone and world.act are still the two halves).
+  "add level select game mode"
+     main.py has game modes now, like Game_Mode: the program is in ONE mode and every frame runs that mode's routine.  Game.MODE_TICKS is the jump table:
+         0   GAME_MODE_LEVEL           a level is running (everything the game did before)         Game.tick_level
+         1   GAME_MODE_LEVEL_SELECT    the list of zones                                             Game.tick_level_select  +  game/levelselect.py
+     A third mode (a title screen, a special stage) = one more number, one more tick_... method, one more row in MODE_TICKS, one more branch in Game.draw().
+
+HOW TO USE IT
+  python main.py --level-select              the list opens (the cursor is on Arid Valley)
+  python main.py --level-select --zone 17    the list opens with the cursor on zone $11      (--level acts2 works the same way)
+  L                                          in a level: back to the list, the cursor on the zone and act you were in (also with the debug mode on; not while the F8 sound panel is open)
+  START_IN_LEVEL_SELECT = True   in config.py: a plain  python main.py  opens the list.   A --zone, --act or --level of your own still plays that level at once.
+  In the list
+     Up / Down (or W / S)   the zone - it goes round, and a held key repeats (after 0.3 seconds, then 20 times a second)
+     Left / Right (or A / D)   the act (zone $02 has two: "< ACT 2 >"); every zone remembers its own act
+     Enter, Space, Z, X or C   play it              PageUp / PageDown / Home / End   jump along the list        F11   full screen        Esc   quit
+     It shows the word it is about to write:    CURRENT_ZONE = $0201    LEVEL ACTS2
+  A zone you add to ZONES (README "Adding a zone") is in the list by itself.  A table longer than the screen scrolls (17 rows fit).
+
+WHAT START DOES
+  A new Level, World and debug mode: 3 lives, 0 rings, 0 points, the objects and rings made again, Sonic at the start, the debug mode off.  The window, the sprite sheets and the sound player stay.
+  A button that is still down when the level starts is not a new press: Sonic does not jump at frame 0 because Space chose the zone.
+  The sound:  opening the list sends "stop all sound" (and "unpause" first when the game was paused, because the pause stopped the sound player too);  the list sends nothing;  the level you choose starts its own song.
+  The window title is the level's name:  "Conquest - Test Zone Alpha Act 1 (Python port)".
+
+A BUG OF MINE FROM STAGE 11 THAT I FOUND ON THE WAY
+  The window title of zones $04 - $17 said "Arid Valley Zone Act 1": zone_act() in levels.py copied Arid Valley's act together with its NAME.  One line fixes it:  act.pop("name", None).
+  A test now checks that all 25 levels have a title of their own.  Nothing else in those zones changes.
+
+A TEST OF STAGE 11 THAT FAILED IN MY FULL RUN, AND WHY IT IS NOT FROM THIS CHANGE
+  tests/leveledit_zones_png_checks.py (the PNG export, in Chromium) failed on its first PNG check - on the stage 11 files too, which I ran to find out.  The page shows "The foreground layer was saved as avz1_foreground.png." and
+  removes that message after 4 seconds; the test read it only after comparing a 61-million-pixel picture, which took longer than that on this computer.  It passed when I ran it in stage 11, so it was a race.
+  The test now records every message the page shows while it exports and reads that record.  I broke the page's message on purpose (a scratch copy: "was kept as") and the test failed, so it still checks the message.
+  Nothing in the editor or the game changed for this: it was the test.
+
+NOT DONE, and I would rather say it than have you find it
+  * There is no title screen.  After GAME OVER, Enter still restarts the level (the original goes back to its title screen); going to the list instead would be a one-line change - say so if you want it.
+  * Esc in the list quits the game; it does not go back to the level you left.  (L does go back to the list from a level, but a level you leave is not kept: choosing it again starts it from the beginning.)
+  * No mouse, no sound-test line in the list (the debug mode's F8 has the sound test).
+  * The 20 flat test zones are still flat floors (stage 11).  Arid Valley's act 2 and the cave section are still not in the table.
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Not changed in this stage - keep yours:
+      game/objects/__init__.py (the Masher import line)     levels_info.py     assets_custom/     data_custom/     data/ (Objects.edited.bin ...)     audio/     tools/     engine/ except zones.py     the rest of game/
+  Merge by hand if you edited the file - the additions are small:
+      levels.py        ONE line in zone_act(), right after  act = dict(AVZ_ACT1) :
+                           act.pop("name", None)
+      config.py        OPTIONAL, 4 lines + a blank one after  FPS = 60  (the new setting; a config.py without it works, main.py reads it with a default):
+                           # True = a plain  python main.py  opens the LEVEL SELECT ...
+                           START_IN_LEVEL_SELECT = False
+      game/world.py    the line  from engine import zones  and, at the end of the class, the property  zone_and_act  (7 lines)
+      engine/zones.py  three functions (zone_word, split_zone_word, level_for_word) before zone_number(), and a paragraph in the docstring
+      main.py          changed in 9 places (docstring, 2 imports, the game-mode constants and MODE_TICKS, Game.__init__, the new methods start_level / open_level_select / start_zone / tick_level_select /
+                       tick_level_select_frame, tick split into tick + tick_level, a branch in draw(), wants_level_select() and main()).  You did not list main.py among your own files, so take mine;
+                       if you changed it anyway, send it to me and I will put the changes together.
+  NEW:      game/levelselect.py     tests/levelselect_checks.py     tests/levelselect_sound_run.py     UPDATE_NOTES_stage12.txt
+  CHANGED:  main.py  engine/zones.py  game/world.py  levels.py (1 line)  config.py (the optional setting)  tests/fake_pygame.py (one word added to the key names: l and END)
+            tests/leveledit_zones_png_checks.py (the race above)  README.md  CLAUDE.md
+  KEPT:     UPDATE_NOTES_stage10.txt  UPDATE_NOTES_stage11.txt
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before (Arid Valley Act 1) while START_IN_LEVEL_SELECT is False.  The physics comparison with the stage 9b zip is byte for byte the same as in stages 10 and 11 (below).
+  * A level you leave with L is not kept.  The list keeps the cursor, not the level.
+  * The first frames of a level from the list are the same as a level from the command line: a test runs 150 frames of each with the same buttons and compares Sonic, the camera, rings, score, lives and the number of objects every frame.
+  * You told me earlier that the blank block / tile / chunk lists of the level editor "work now".  I never reproduced them and I do not know what caused them; if they come back, the text of the browser console (F12) is what I would need.
+
+WHAT I COULD NOT TEST
+  * A real Pygame window.  Everything ran against my Pillow stand-in for Pygame.  I looked at the list's picture drawn by the game's own code on that stand-in (the same picture, three times larger, is the window), and the text, the bars and the colours are compared with what
+    the pixel font and the colour constants draw - but I have not seen it on a real screen.
+  * How it feels.  The held-key repeat is counted in frames (REPEAT_FIRST = 18, REPEAT_EVERY = 3 at the top of game/levelselect.py).  If it feels too fast or too slow on your keyboard, those are the two numbers.
+  * Hearing it.  The real audio process wrote a WAV file and I measured it: the level's song, silence for exactly as long as the list was open, the song again.  I did not listen, and pygame.mixer (the step to the speakers) is the one step that test does not run.
+  * Your ROM, SonLVL, and the layout of YOUR (Current_zone).w - see above.
+
+CHECKS  (run from the project folder; every suite passed on the files of this zip, extracted into an empty folder, one suite at a time, with OBJ_EDITOR=<the ObjEditorFinal.py you uploaded>)
+  python tests/levelselect_checks.py       19 checks, about 12 s (NEW)   the word; the cursor, its wrap-around and its repeat; the keys; tables of 1 to 300 zones; the picture's text, bars and colours at 400 and 320 pixels wide;
+                                           the game modes; --level-select and the config line; Start = a fresh game (3 lives, 0 rings, the objects again); all 25 levels reached with the keys a person uses; L, the pause and the sound commands;
+                                           a level from the list = a level from the command line over 150 frames; a button held when the level starts; a word with no level
+  python tests/levelselect_sound_run.py    1 check, about 12 s (NEW)     the REAL audio process and a WAV file: the song, silence for as long as the list is open (2.3 s of 2.3 s), the song again; 0 underruns
+  python tests/zone_checks.py 27     objformat_checks.py 16     object_checks.py 154     debug_checks.py     loader_checks.py 5     wide_checks.py 19     sprite_rotation_checks.py 11
+  python tests/silhouette_checks.py 21     band_checks.py 17     audio_checks.py 32     sound_checks.py 32     mp3_checks.py 35
+  python tests/leveledit_checks.py 11     leveledit_js_checks.py 66     leveledit_browser_checks.py 28     leveledit_zones_png_checks.py 6     importer_checks.py 15     importer_js_checks.py 9     importer_browser_checks.py 13
+  python tests/fuzz_run.py 700 --sound   146 starts, 102,200 frames, 0 runs crashed          python tests/record_run.py   the real game loop to a WAV, 0 underruns
+  I broke the level select on purpose 31 times (one change each).  Of the first 30, 28 made a check fail at the first try; the other two were a line that did nothing and a line that repeated another one (I removed both),
+  and I made the held-button check stricter.  Then all 30 were caught.  The 31st (L read before the debug mode gets the key) is caught by the F8-panel part of the L check.
+  I broke the sound run in two ways (the list not stopping the music; the new level's song thrown away) and both were caught.
+  I wrote some weak checks first ("A or B", "... or True") and replaced them with strict ones before the breakages were run.
+
+THE PHYSICS COMPARISON
+  tests/physics_trace.py recorded this folder (Arid Valley, 1500 frames in each of 10 places, scripted inputs) and compared it with the file recorded from the stage 9b zip:  "IDENTICAL: 15000 frames in 10 places (physics numbers
+  every frame, a picture fingerprint every 30th frame)" - and the same with --physics-only.  The two result files have the same md5.  Arid Valley is zone 0 and the game mode 0 is the code that ran before, so that is what I expected.
+
+NEXT
+  Your call.  The list is ready for more zones; the next big piece is still Arid Valley's act 2 and the cave segment (README "Roadmap"), or a title screen as game mode 2.

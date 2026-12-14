@@ -1,0 +1,730 @@
+{
+ "dac": [
+  {
+   "file": "dac/DanceKick.pcm",
+   "id": 129,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceKick"
+  },
+  {
+   "file": "dac/DanceSnare.pcm",
+   "id": 130,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceSnare"
+  },
+  {
+   "file": "dac/DanceClap.pcm",
+   "id": 131,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceClap"
+  },
+  {
+   "file": "dac/DanceTom.pcm",
+   "id": 132,
+   "kind": "pcm",
+   "pitch": 3,
+   "rate": 23863.633333333335,
+   "sample": "DanceTom"
+  },
+  {
+   "file": "dac/DanceTom.pcm",
+   "id": 133,
+   "kind": "pcm",
+   "pitch": 6,
+   "rate": 18939.391534391536,
+   "sample": "DanceTom"
+  },
+  {
+   "file": "dac/DanceTom.pcm",
+   "id": 134,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceTom"
+  },
+  {
+   "file": "dac/DanceTom.pcm",
+   "id": 135,
+   "kind": "pcm",
+   "pitch": 12,
+   "rate": 13406.535580524345,
+   "sample": "DanceTom"
+  },
+  {
+   "file": "dac/DanceOHat.pcm",
+   "id": 136,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceOHat"
+  },
+  {
+   "file": "dac/DanceCrash.pcm",
+   "id": 137,
+   "kind": "pcm",
+   "pitch": 8,
+   "rate": 16649.04651162791,
+   "sample": "DanceCrash"
+  },
+  {
+   "file": "dac/Timpani.pcm",
+   "id": 138,
+   "kind": "dpcm",
+   "pitch": 18,
+   "rate": 10749.384384384384,
+   "sample": "Timpani"
+  },
+  {
+   "file": "dac/Timpani.pcm",
+   "id": 139,
+   "kind": "dpcm",
+   "pitch": 21,
+   "rate": 9622.432795698925,
+   "sample": "Timpani"
+  },
+  {
+   "file": "dac/Timpani.pcm",
+   "id": 140,
+   "kind": "dpcm",
+   "pitch": 27,
+   "rate": 7954.544444444445,
+   "sample": "Timpani"
+  },
+  {
+   "file": "dac/Timpani.pcm",
+   "id": 141,
+   "kind": "dpcm",
+   "pitch": 29,
+   "rate": 7520.052521008403,
+   "sample": "Timpani"
+  }
+ ],
+ "music": {
+  "Music81": {
+   "file": "music/Music81.bin",
+   "size": 11094,
+   "source": "SoundDriver/Music/Mus - UGZ.asm",
+   "source_driver": 1,
+   "title": "Underground Zone"
+  },
+  "Music82": {
+   "file": "music/Music82.bin",
+   "size": 38634,
+   "source": "SoundDriver/music/Mus - MMZ.asm",
+   "source_driver": 1,
+   "title": "Moist Maze Zone"
+  },
+  "Music83": {
+   "file": "music/Music83.bin",
+   "size": 9645,
+   "source": "SoundDriver/Music/Mus - SCZ3.asm",
+   "source_driver": 1,
+   "title": "Sylvania Castle Zone (Act 3)"
+  },
+  "Music84": {
+   "file": "music/Music84.bin",
+   "size": 16485,
+   "source": "SoundDriver/Music/Unused/Sky-Like_Zone.bin",
+   "source_driver": null,
+   "title": "DUMMY"
+  },
+  "Music85": {
+   "file": "music/Music85.bin",
+   "size": 26574,
+   "source": "SoundDriver/music/Mus - GHZ.asm",
+   "source_driver": 1,
+   "title": "Green Valley I LOST MY SANITY / Zone"
+  },
+  "Music86": {
+   "file": "music/Music86.bin",
+   "size": 285,
+   "source": "SoundDriver/Music/Mus - Save Select.asm",
+   "source_driver": 1,
+   "title": "Save Select"
+  },
+  "Music87": {
+   "file": "music/Music87.bin",
+   "size": 5072,
+   "source": "SoundDriver/music/Mus - Invincibility.asm",
+   "source_driver": 1,
+   "title": "Invincibility"
+  },
+  "Music88": {
+   "file": "music/Music88.bin",
+   "size": 237,
+   "source": "SoundDriver/Music/Mus - S1 Extra Life.asm",
+   "source_driver": 1,
+   "title": "S1 Extra Life"
+  },
+  "Music89": {
+   "file": "music/Music89.bin",
+   "size": 30223,
+   "source": "SoundDriver/music/Mus - Special Stage.asm",
+   "source_driver": 1,
+   "title": "S1 Special Stage - Eggmans / Conquest Remix"
+  },
+  "Music8A": {
+   "file": "music/Music8A.bin",
+   "size": 7388,
+   "source": "SoundDriver/music/Mus - Title Screen.asm",
+   "source_driver": 1,
+   "title": "Title Screen"
+  },
+  "Music8B": {
+   "file": "music/Music8B.bin",
+   "size": 666,
+   "source": "SoundDriver/Music/Mus - S1 Ending.asm",
+   "source_driver": 1,
+   "title": "S1 Ending"
+  },
+  "Music8C": {
+   "file": "music/Music8C.bin",
+   "size": 539,
+   "source": "SoundDriver/Music/Mus - S1 Boss.asm",
+   "source_driver": 1,
+   "title": "S1 Boss"
+  },
+  "Music8D": {
+   "file": "music/Music8D.bin",
+   "size": 540,
+   "source": "SoundDriver/Music/Mus - S1 Final Boss.asm",
+   "source_driver": 1,
+   "title": "S1 Final Zone"
+  },
+  "Music8E": {
+   "file": "music/Music8E.bin",
+   "size": 341,
+   "source": "SoundDriver/Music/Mus - S1 Act Clear.asm",
+   "source_driver": 1,
+   "title": "S1 Act Clear"
+  },
+  "Music8F": {
+   "file": "music/Music8F.bin",
+   "size": 201,
+   "source": "SoundDriver/music/Mus - Game Over.asm",
+   "source_driver": 1,
+   "title": "Deadth"
+  },
+  "Music90": {
+   "file": "music/Music90.bin",
+   "size": 349,
+   "source": "SoundDriver/Music/Mus - S1 Continue.asm",
+   "source_driver": 1,
+   "title": "S1 Continue"
+  },
+  "Music92": {
+   "file": "music/Music92.bin",
+   "size": 298,
+   "source": "SoundDriver/Music/Mus - Drowning.asm",
+   "source_driver": 1,
+   "title": "Drowning"
+  },
+  "Music93": {
+   "file": "music/Music93.bin",
+   "size": 206,
+   "source": "SoundDriver/Music/Mus - Chaos Emerald.asm",
+   "source_driver": 1,
+   "title": "Chaos Emerald"
+  },
+  "Music94": {
+   "file": "music/Music94.bin",
+   "size": 7894,
+   "source": "SoundDriver/Music/Mus - AIZ1.asm",
+   "source_driver": 3,
+   "title": "S3K Angel Island Zone (Act 1)"
+  },
+  "Music95": {
+   "file": "music/Music95.bin",
+   "size": 6329,
+   "source": "SoundDriver/Music/Mus - AIZ2.asm",
+   "source_driver": 3,
+   "title": "S3K Angel Island Zone (Act 2)"
+  },
+  "Music96": {
+   "file": "music/Music96.bin",
+   "size": 3448,
+   "source": "SoundDriver/Music/Mus - LRZ1.asm",
+   "source_driver": 3,
+   "title": "S3K Lava Reef Zone (Act 1)"
+  },
+  "Music97": {
+   "file": "music/Music97.bin",
+   "size": 5365,
+   "source": "SoundDriver/Music/Mus - LRZ2.asm",
+   "source_driver": 3,
+   "title": "S3K Lava Reef Zone (Act 2)"
+  },
+  "MusicAVZ": {
+   "file": "music/MusicAVZ.bin",
+   "size": 22786,
+   "source": "SoundDriver/music/Mus - AVZ1.asm",
+   "source_driver": 1,
+   "title": "Arid Valley Zone (Act 1)"
+  },
+  "MusicAVZ11": {
+   "file": "music/MusicAVZ11.bin",
+   "size": 1223,
+   "source": "SoundDriver/music/Mus - AVZ1 Interior.asm",
+   "source_driver": 1,
+   "title": "Arid Valley Zone (Interior)"
+  },
+  "MusicAVZ2": {
+   "file": "music/MusicAVZ2.bin",
+   "size": 1815,
+   "source": "SoundDriver/music/Mus - AVZ2.asm",
+   "source_driver": 1,
+   "title": "Arid Valley Zone (Act 2)"
+  },
+  "MusicAVZSpeed": {
+   "file": "music/MusicAVZSpeed.bin",
+   "size": 13910,
+   "source": "SoundDriver/music/Mus - AVZ Speed Shoes.asm",
+   "source_driver": 1,
+   "title": "Arid Valley Zone (Speed Shoes)"
+  },
+  "MusicAVZWater": {
+   "file": "music/MusicAVZWater.bin",
+   "size": 43505,
+   "source": "SoundDriver/music/Mus - AVZ (Water).asm",
+   "source_driver": 1,
+   "title": "Arid Valley Zone (Underwater)"
+  },
+  "MusicCNZ": {
+   "file": "music/MusicCNZ.bin",
+   "size": 16492,
+   "source": "SoundDriver/Music/Mus - Roulette Rush.asm",
+   "source_driver": 1,
+   "title": "Roulette Rush"
+  },
+  "MusicCredits": {
+   "file": "music/MusicCredits.bin",
+   "size": 39215,
+   "source": "SoundDriver/Music/Mus - Credits.asm",
+   "source_driver": 1,
+   "title": "Credits"
+  },
+  "MusicFinalBossBadEnd": {
+   "file": "music/MusicFinalBossBadEnd.bin",
+   "size": 62486,
+   "source": "SoundDriver/music/Mus - Hedgehog's Conquest.asm",
+   "source_driver": 1,
+   "title": "Hedgehogs Conquest"
+  }
+ },
+ "music_slots": [
+  "Music81",
+  "Music82",
+  "Music83",
+  "Music84",
+  "Music85",
+  "Music86",
+  "Music87",
+  "Music88",
+  "Music89",
+  "Music8A",
+  "Music8B",
+  "Music8C",
+  "Music8D",
+  "Music8E",
+  "Music8F",
+  "Music90",
+  "MusicCredits",
+  "Music92",
+  "Music93",
+  "Music94",
+  "Music95",
+  "Music96",
+  "Music97",
+  "MusicAVZ"
+ ],
+ "sega": {
+  "file": "dac/sega.pcm",
+  "rate": 16000
+ },
+ "sfx": {
+  "SoundA0": {
+   "file": "sfx/SoundA0.bin",
+   "size": 22,
+   "source": "SoundDriver/sfx/SFX - SoundA0.asm",
+   "source_driver": 1
+  },
+  "SoundA1": {
+   "file": "sfx/SoundA1.bin",
+   "size": 42,
+   "source": "SoundDriver/sfx/SFX - SoundA1.asm",
+   "source_driver": 1
+  },
+  "SoundA2": {
+   "file": "sfx/SoundA2.bin",
+   "size": 31,
+   "source": "SoundDriver/sfx/SFX - SoundA2.asm",
+   "source_driver": 1
+  },
+  "SoundA3": {
+   "file": "sfx/SoundA3.bin",
+   "size": 50,
+   "source": "SoundDriver/sfx/SFX - SoundA3.asm",
+   "source_driver": 1
+  },
+  "SoundA4": {
+   "file": "sfx/SoundA4.bin",
+   "size": 53,
+   "source": "SoundDriver/sfx/SFX - SoundA4.asm",
+   "source_driver": 1
+  },
+  "SoundA5": {
+   "file": "sfx/SoundA5.bin",
+   "size": 44,
+   "source": "SoundDriver/sfx/SFX - SoundA5.asm",
+   "source_driver": 1
+  },
+  "SoundA6": {
+   "file": "sfx/SoundA6.bin",
+   "size": 47,
+   "source": "SoundDriver/sfx/SFX - SoundA6.asm",
+   "source_driver": 1
+  },
+  "SoundA7": {
+   "file": "sfx/SoundA7.bin",
+   "size": 47,
+   "source": "SoundDriver/sfx/SFX - SoundA7.asm",
+   "source_driver": 1
+  },
+  "SoundA8": {
+   "file": "sfx/SoundA8.bin",
+   "size": 51,
+   "source": "SoundDriver/sfx/SFX - SoundA8.asm",
+   "source_driver": 1
+  },
+  "SoundA9": {
+   "file": "sfx/SoundA9.bin",
+   "size": 18,
+   "source": "SoundDriver/sfx/SFX - SoundA9.asm",
+   "source_driver": 1
+  },
+  "SoundAA": {
+   "file": "sfx/SoundAA.bin",
+   "size": 65,
+   "source": "SoundDriver/sfx/SFX - SoundAA.asm",
+   "source_driver": 1
+  },
+  "SoundAB": {
+   "file": "sfx/SoundAB.bin",
+   "size": 31,
+   "source": "SoundDriver/sfx/SFX - SoundAB.asm",
+   "source_driver": 1
+  },
+  "SoundAC": {
+   "file": "sfx/SoundAC.bin",
+   "size": 52,
+   "source": "SoundDriver/sfx/SFX - SoundAC.asm",
+   "source_driver": 1
+  },
+  "SoundAD": {
+   "file": "sfx/SoundAD.bin",
+   "size": 54,
+   "source": "SoundDriver/sfx/SFX - SoundAD.asm",
+   "source_driver": 1
+  },
+  "SoundAE": {
+   "file": "sfx/SoundAE.bin",
+   "size": 74,
+   "source": "SoundDriver/sfx/SFX - SoundAE.asm",
+   "source_driver": 1
+  },
+  "SoundAF": {
+   "file": "sfx/SoundAF.bin",
+   "size": 45,
+   "source": "SoundDriver/sfx/SFX - SoundAF.asm",
+   "source_driver": 1
+  },
+  "SoundB0": {
+   "file": "sfx/SoundB0.bin",
+   "size": 49,
+   "source": "SoundDriver/sfx/SFX - SoundB0.asm",
+   "source_driver": 1
+  },
+  "SoundB1": {
+   "file": "sfx/SoundB1.bin",
+   "size": 44,
+   "source": "SoundDriver/sfx/SFX - SoundB1.asm",
+   "source_driver": 1
+  },
+  "SoundB2": {
+   "file": "sfx/SoundB2.bin",
+   "size": 79,
+   "source": "SoundDriver/sfx/SFX - SoundB2.asm",
+   "source_driver": 1
+  },
+  "SoundB3": {
+   "file": "sfx/SoundB3.bin",
+   "size": 74,
+   "source": "SoundDriver/sfx/SFX - SoundB3.asm",
+   "source_driver": 1
+  },
+  "SoundB4": {
+   "file": "sfx/SoundB4.bin",
+   "pitch_word": 8,
+   "size": 91,
+   "source": "SoundDriver/sfx/SFX - SoundB4.asm",
+   "source_driver": 1
+  },
+  "SoundB5": {
+   "file": "sfx/SoundB5.bin",
+   "pitch_word": 12,
+   "size": 46,
+   "source": "SoundDriver/sfx/SFX - SoundB5.asm",
+   "source_driver": 1
+  },
+  "SoundB6": {
+   "file": "sfx/SoundB6.bin",
+   "size": 29,
+   "source": "SoundDriver/sfx/SFX - SoundB6.asm",
+   "source_driver": 1
+  },
+  "SoundB7": {
+   "file": "sfx/SoundB7.bin",
+   "size": 59,
+   "source": "SoundDriver/sfx/SFX - SoundB7.asm",
+   "source_driver": 1
+  },
+  "SoundB8": {
+   "file": "sfx/SoundB8.bin",
+   "size": 29,
+   "source": "SoundDriver/sfx/SFX - SoundB8.asm",
+   "source_driver": 1
+  },
+  "SoundB9": {
+   "file": "sfx/SoundB9.bin",
+   "size": 99,
+   "source": "SoundDriver/sfx/SFX - SoundB9.asm",
+   "source_driver": 1
+  },
+  "SoundBA": {
+   "file": "sfx/SoundBA.bin",
+   "pitch_word": 4,
+   "size": 40,
+   "source": "SoundDriver/sfx/SFX - SoundBA.asm",
+   "source_driver": 1
+  },
+  "SoundBB": {
+   "file": "sfx/SoundBB.bin",
+   "size": 43,
+   "source": "SoundDriver/sfx/SFX - SoundBB.asm",
+   "source_driver": 1
+  },
+  "SoundBC": {
+   "file": "sfx/SoundBC.bin",
+   "size": 65,
+   "source": "SoundDriver/sfx/SFX - SoundBC.asm",
+   "source_driver": 1
+  },
+  "SoundBD": {
+   "file": "sfx/SoundBD.bin",
+   "size": 83,
+   "source": "SoundDriver/sfx/SFX - SoundBD.asm",
+   "source_driver": 1
+  },
+  "SoundBE": {
+   "file": "sfx/SoundBE.bin",
+   "size": 58,
+   "source": "SoundDriver/sfx/SFX - SoundBE.asm",
+   "source_driver": 1
+  },
+  "SoundBF": {
+   "file": "sfx/SoundBF.bin",
+   "size": 114,
+   "source": "SoundDriver/sfx/SFX - SoundBF.asm",
+   "source_driver": 1
+  },
+  "SoundC0": {
+   "file": "sfx/SoundC0.bin",
+   "size": 46,
+   "source": "SoundDriver/sfx/SFX - SoundC0.asm",
+   "source_driver": 1
+  },
+  "SoundC1": {
+   "file": "sfx/SoundC1.bin",
+   "size": 58,
+   "source": "SoundDriver/sfx/SFX - SoundC1.asm",
+   "source_driver": 1
+  },
+  "SoundC2": {
+   "file": "sfx/SoundC2.bin",
+   "size": 42,
+   "source": "SoundDriver/sfx/SFX - SoundC2.asm",
+   "source_driver": 1
+  },
+  "SoundC4": {
+   "file": "sfx/SoundC4.bin",
+   "size": 40,
+   "source": "SoundDriver/sfx/SFX - SoundC4.asm",
+   "source_driver": 1
+  },
+  "SoundC5": {
+   "file": "sfx/SoundC5.bin",
+   "size": 103,
+   "source": "SoundDriver/sfx/SFX - SoundC5.asm",
+   "source_driver": 1
+  },
+  "SoundC6": {
+   "file": "sfx/SoundC6.bin",
+   "size": 65,
+   "source": "SoundDriver/sfx/SFX - SoundC6.asm",
+   "source_driver": 1
+  },
+  "SoundC7": {
+   "file": "sfx/SoundC7.bin",
+   "size": 46,
+   "source": "SoundDriver/sfx/SFX - SoundC7.asm",
+   "source_driver": 1
+  },
+  "SoundC8": {
+   "file": "sfx/SoundC8.bin",
+   "size": 17,
+   "source": "SoundDriver/sfx/SFX - SoundC8.asm",
+   "source_driver": 1
+  },
+  "SoundC9": {
+   "file": "sfx/SoundC9.bin",
+   "size": 45,
+   "source": "SoundDriver/sfx/SFX - SoundC9.asm",
+   "source_driver": 1
+  },
+  "SoundCA": {
+   "file": "sfx/SoundCA.bin",
+   "size": 45,
+   "source": "SoundDriver/sfx/SFX - SoundCA.asm",
+   "source_driver": 1
+  },
+  "SoundCB": {
+   "file": "sfx/SoundCB.bin",
+   "size": 76,
+   "source": "SoundDriver/sfx/SFX - SoundCB.asm",
+   "source_driver": 1
+  },
+  "SoundCC": {
+   "file": "sfx/SoundCC.bin",
+   "pitch_word": 8,
+   "size": 58,
+   "source": "SoundDriver/sfx/SFX - SoundCC.asm",
+   "source_driver": 1
+  },
+  "SoundCD": {
+   "file": "sfx/SoundCD.bin",
+   "size": 13,
+   "source": "SoundDriver/sfx/SFX - SoundCD.asm",
+   "source_driver": 1
+  },
+  "SoundCE": {
+   "file": "sfx/SoundCE.bin",
+   "size": 46,
+   "source": "SoundDriver/sfx/SFX - SoundCE.asm",
+   "source_driver": 1
+  },
+  "SoundCF": {
+   "file": "sfx/SoundCF.bin",
+   "size": 55,
+   "source": "SoundDriver/sfx/SFX - SoundCF.asm",
+   "source_driver": 1
+  },
+  "SoundD0": {
+   "file": "sfx/SoundD0.bin",
+   "pitch_word": 4,
+   "size": 58,
+   "source": "SoundDriver/sfx/SFX - SoundD0.asm",
+   "source_driver": 1
+  },
+  "SoundD1": {
+   "file": "sfx/SoundD1.bin",
+   "pitch_word": 4,
+   "size": 59,
+   "source": "SoundDriver/sfx/SFX - soundD1.asm",
+   "source_driver": 1
+  },
+  "sfx_BrdigeCollapse": {
+   "file": "sfx/sfx_BrdigeCollapse.bin",
+   "size": 76,
+   "source": "SoundDriver/sfx/SFX - S3K Bridge Collapse.asm",
+   "source_driver": 1
+  },
+  "sfx_BridgeProjectile": {
+   "file": "sfx/sfx_BridgeProjectile.bin",
+   "size": 45,
+   "source": "SoundDriver/sfx/SFX - S3K Projectile.asm",
+   "source_driver": 3
+  },
+  "sfx_MechaTransform": {
+   "file": "sfx/sfx_MechaTransform.bin",
+   "size": 43,
+   "source": "SoundDriver/sfx/SFX - S3K Mecha Transform.asm",
+   "source_driver": 3
+  },
+  "sfx_ThrownMisstle": {
+   "file": "sfx/sfx_ThrownMisstle.bin",
+   "size": 49,
+   "source": "SoundDriver/sfx/SFX - S3K Missile Throw.asm",
+   "source_driver": 1
+  }
+ },
+ "sound_slots": [
+  "SoundA0",
+  "SoundA1",
+  "SoundA2",
+  "SoundA3",
+  "SoundA4",
+  "SoundA5",
+  "SoundA6",
+  "SoundA7",
+  "SoundA8",
+  "SoundA9",
+  "SoundAA",
+  "SoundAB",
+  "SoundAC",
+  "SoundAD",
+  "SoundAE",
+  "SoundAF",
+  "SoundB0",
+  "SoundB1",
+  "SoundB2",
+  "SoundB3",
+  "SoundB4",
+  "SoundB5",
+  "SoundB6",
+  "SoundB7",
+  "SoundB8",
+  "SoundB9",
+  "SoundBA",
+  "SoundBB",
+  "SoundBC",
+  "SoundBD",
+  "SoundBE",
+  "SoundBF",
+  "SoundC0",
+  "SoundC1",
+  "SoundC2",
+  "sfx_BridgeProjectile",
+  "SoundC4",
+  "SoundC5",
+  "SoundC6",
+  "SoundC7",
+  "SoundC8",
+  "SoundC9",
+  "SoundCA",
+  "SoundCB",
+  "SoundCC",
+  "SoundCD",
+  "SoundCE",
+  "SoundCF"
+ ],
+ "spec_slots": [
+  "SoundD0",
+  "SoundD1"
+ ]
+}

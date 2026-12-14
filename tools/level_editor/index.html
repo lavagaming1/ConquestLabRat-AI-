@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Level editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><strong>Level editor</strong><span class="muted">Eggman's Conquest</span></div>
+  <label class="field">Zone
+    <select id="zone-select" title="Every zone has its own folder in data/ (and its own S3KLVL.ini). The number is the zone number in levels.py."></select>
+  </label>
+  <label class="field">Level
+    <select id="level-select"></select>
+  </label>
+  <label class="field">Palette
+    <select id="palette-select"></select>
+  </label>
+  <label class="field">Animated tiles
+    <select id="anim-select" title="The sand tiles are replaced by a picture of their animation while the game runs.  Pick which picture to show here."></select>
+  </label>
+  <label class="field">Numbers
+    <select id="hex-select"><option value="hex">hex ($2F)</option><option value="dec">decimal (47)</option></select>
+  </label>
+  <span class="spacer"></span>
+  <button id="btn-undo" type="button" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+  <button id="btn-redo" type="button" title="Redo (Ctrl+Y)">Redo &#8631;</button>
+  <button id="btn-save" class="primary" type="button" title="Save your edited level files into data_custom/ (Ctrl+S)">Save&hellip;</button>
+  <button id="btn-quit" type="button" title="Stops the editor (the little program in your terminal)">Close editor</button>
+</header>
+
+<nav class="steps" id="steps" aria-label="Editors"></nav>
+<div id="banner" class="banner" hidden></div>
+
+<main id="main">
+  <section id="view-layout" class="view" hidden></section>
+  <section id="view-chunks" class="view" hidden></section>
+  <section id="view-blocks" class="view" hidden></section>
+  <section id="view-tiles" class="view" hidden></section>
+  <section id="view-collision" class="view" hidden></section>
+  <section id="view-palette" class="view" hidden></section>
+</main>
+
+<dialog id="dialog"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+ "_about": "Obj27 (s2.asm ~47707): the puff of smoke when a badnik or monitor is destroyed.  The first picture is shown 3 ticks, the next four 8 ticks each; then the object deletes itself.",
+ "boom": {"loop": "hold", "frames": [{"frame": "boom_0", "ticks": 3}, {"frame": "boom_1", "ticks": 8}, {"frame": "boom_2", "ticks": 8}, {"frame": "boom_3", "ticks": 8}, {"frame": "boom_4", "ticks": 8}]}
+}

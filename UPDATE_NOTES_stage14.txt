@@ -1,0 +1,125 @@
+STAGE 14 - Arid Valley ACT 2: a level that loops upwards, Sonic in his tunnel, the hang line ($16), the worm boss ($19) - and a --no-tunnel switch
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py   plays Arid Valley act 1 as before.
+
+    python main.py --level avz2                 Act 2   (the same as  --zone 0 --act 2)
+    python main.py --level avz2 --no-tunnel     Act 2 with the ORDINARY Sonic instead of the tunnel Sonic (read "READ THIS FIRST", 2)
+    python main.py --level-select               Arid Valley, press Right until it says ACT 2  (the order is ACT 1, ACT 1 SEC 2 = the cave, ACT 2)
+
+WHAT YOU ASKED FOR, IN ORDER
+  "add the cave sections"                      DONE  (stage 13)
+  "make sure the sound driver uses asm music"  DONE  (stage 13)
+  "act 2"                                      DONE THIS STAGE, as far as your asm goes.  Please read "READ THIS FIRST": the tunnel Sonic stops at a spring.
+  "special stage" / "Add special stages please"  NEXT STAGE.  I have already read your special stage code: it is three things in one (the Sonic 1 rotating maze,
+                                               a slot machine that catches Sonic, and a moving background).  The door $FE in the cave still says "not in the PC version yet".
+
+READ THIS FIRST
+  1. ACT 2 STOPS AT A SPRING.  Act 2 starts in TUNNEL MODE (Obj_SonicinTunnel): Sonic rises 2 pixels a frame by himself, the level loops every $800 pixels, LEFT / RIGHT choose
+     the wall he runs along.  With the objects of your Act 2 file loaded he reaches the solid sideways spring at ($8A, $4A2) after about 444 frames, and the port holds him on top of
+     it for ever (the tunnel code clears his own status bits every frame, the spring keeps its "Sonic is standing on me" bit, so my SolidObject keeps him there).  I could not
+     check what your ROM does at that spring - I can read the asm, not run it - and your Act 2 looks unfinished (its layout names 10 chunk numbers that its chunk file does not have,
+     and the boss arena has no floor), so please do not take this as the last word on your game.  A test pins it and is named KNOWN BEHAVIOUR, not "a rule of the original".
+  2. THE TUNNEL SONIC CANNOT TOUCH THE HANG LINE OR THE WORM.  He has no touch response and never rolls, so with him you can not play those two objects.  That is why there is
+     `python main.py --level avz2 --no-tunnel`: Act 2 with the ORDINARY Sonic.  He starts at the tunnel's start place ($C0, $5E0) IN THE DEBUG FREE-FLY, because there is no floor
+     under that place (an ordinary Sonic who just stands there falls out of the level and dies in about two seconds).  The arrows fly him through everything; F1, then F turns the
+     free-fly off and he lands where he is.  The hang line is at ($10C0, $5BE) (roll onto it: at or below y $558, x from $FAA to $1255); the worm boss is at ($21C1, $41D) and starts
+     when you come within $110 pixels of it.  Dying starts the level again with the ordinary Sonic.  The level select keeps the switch for the whole run (--level-select --no-tunnel).
+  3. THE BOSS ENDS THE DEMO.  After the 8th hit on its head the pieces fall away and the game shows "END OF THE DEMO (the PC version just carries on)", like the cave's last door
+     ($FF).  The asm sets Game_Mode = NOCHAOS there; the PC version has no such mode.
+  4. Act 2 draws 10 chunk numbers as empty chunks (97 cells; the highest is 303, the file has 250).  The game says so when the level starts.  I did not touch your layout.
+
+WHAT IS NEW
+  THE LEVEL LOOPS  (levels.py:  wrap_height=0x800)
+    One line in an act's entry makes the level loop vertically.  It gives the three numbers the asm's AVZBackgroundInit sets (Screen_Y_wrap_value $7FF, Camera_Y_pos_mask $7F0,
+    Layout_row_index_mask $3C).  It has to be a power of two from $400 to $8000 (engine/zones.py refuses anything else, with the act's name and the reason).  The collision, the
+    drawing of the foreground, the rings, the objects near the seam (drawn at the copy of the loop that is near the camera: Renderer._camera_y_for) and the camera go round the
+    top and the bottom.  An act without that line (all the others) is as before: the physics comparison with your stage 9b zip is still IDENTICAL (15,000 frames in 10 places).
+  TUNNEL SONIC  (levels.py:  tunnel_start=(0xC0, 0x5E0);  game/sonic_tunnel.py)
+    His y is a counter that goes $7FD, $7FB ... $1 and then $7FF again (1024 frames a round).  He moves sideways to the wall he looks at: LEFT = left wall, RIGHT = right wall (LEFT
+    wins when both are held), he starts looking left.  No touch response, no hurt, no death, no rings.  The camera catches up with him 24 pixels a frame.  The debug free-fly works.
+  $16  WACKY HANG LINE  (game/objects/wackyhang.py)
+    An invisible wire.  A ROLLING Sonic at or below y-$66 and within x-$116 ... x+$196 takes hold and hangs from it (the hang pictures $12 - $15, one step every 5 frames while he
+    moves).  LEFT / RIGHT move him along, a NEW press of A / B / C lets go (he is thrown down, the wire waits again).  It stops at x+$196.
+  $19  WORM BOSS  (game/objects/wormboss.py)
+    The camera is locked into a 48 pixel strip, its lowest place moves to $348 (2 pixels a frame), the boss song plays and the HUD slides out to the left (128 frames).  Then a tower
+    of five balls (radius $2C, $50, $74, $98, $BC) with a head (8 hits), a jaw that spits two balls every 135 frames (not when Sonic is within $18 pixels of it sideways) and Eggman.
+    Touch a ball twice (it is looked at every 9th frame) and it breaks: the worm sinks, throws an egg bomb that bursts into two sparks, a ring and a puff of smoke, and comes up
+    $1A0 = 416 pixels to one side.  The head can be hit when Sonic rolls or jumps into it: 8 hits, 32 frames of safety after each, a white / black hit flash.  Sounds: the boss song is
+    slot $8C, "hit" $AC, the collapse $B9 (audio/ids.py).  The boss uses RandomNumber (the asm's routine, engine/m68k.py).
+  --no-tunnel  (main.py; see "READ THIS FIRST", 2)
+  SMALL THINGS THAT CAME WITH IT
+    Camera.target_max_y (Camera_target_max_Y_pos: the lowest place the camera may go creeps towards it); World.palette_patches (single colours of the palette that a boss overwrites;
+    the worm writes its own colours over line 1 and flashes one of them when it is hit); the HUD can slide out; sprite sheets assets/objects/wormboss.* and wormegg.* (the white /
+    black flash twins are called  *_flash  because the sprite importer page does not accept a "!" in a frame name); three sound ids.
+
+NOT DONE
+  * The special stage (next stage).
+  * The level editor lists Act 2 but cannot pair it with the game's level: your S3KLVL.ini names Palette.bin for "Arid Valley Zone Act 2", the game (and the asm) reads PaletteAct2.bin.
+  * Act 2 has not been played by a person on a screen, only by tests.
+
+THINGS THE ORIGINAL DOES THAT YOU MAY TAKE FOR BUGS - copied on purpose
+  * The worm jumps $1A0 = 416 pixels sideways after a break (SnakePattrensIndex: $1A0, -$1A0, then "again") - more than the arena is wide (the camera is held in a 48 pixel strip) -
+    so every other time it comes up OFF the screen to the left, where Sonic can not follow.  The next break brings it back.
+  * The jaw keeps shooting while the worm is being beaten; the balls have no touch box (touching one does not hurt); the tower is tested against Sonic only every 9th frame.
+  * The boss arena has no floor in the layout: only quicksand objects.
+  * The tunnel Sonic is never hurt, has no rings and touches nothing; the wire only takes a ROLLING Sonic (the Roll animation, not Roll2).
+
+APPROXIMATIONS (not the asm's numbers)
+  * RandomNumber is the asm's routine, but its seed is moved only by the objects of this port that ask for a number, so the smoke puffs of the fight are not where a run of the ROM
+    puts them.
+  * The sprites that were drawn in advance with the level's colours (rings, the red spring ...) keep those colours when the boss writes over palette line 1; the level's own tiles
+    and the boss's own pictures change.
+
+HOW I CHECKED IT
+  One full run of every suite, ONE AT A TIME, on the files of the project folder this zip was made from, with OBJ_EDITOR set to the ObjEditorFinal.py you uploaded.  ALL of them passed:
+      new:     act 2: 20 checks (tests/act2_checks.py, about 2 seconds): the table entry and its files; 8 bad wrap_height and 8 bad tunnel_start values refused, each with its reason; the collision,
+               the drawing, the rings and the objects round the seam; the camera for 1,250 frames; the tunnel Sonic (2 pixels a frame, a round of 1024 frames, the walls, LEFT beats RIGHT, no touch
+               response, nothing hurts him); the spring that holds him (named KNOWN BEHAVIOUR); --no-tunnel; the hang line (exact limits, speed, picture, letting go); the camera's lowest place
+               creeping to $348; the worm (start, tower, the jaw's balls every 135 frames and their speeds against the asm's formula, two hits break a ball, the sinking / bomb / $1A0 jump, 8 head
+               hits and the end notice, the hit flash); RandomNumber against an independent copy of the asm routine.
+      older:   sandworm 13, section 20, asm music 14, level select 19, zone 27, object format 16, object 154, debug, loader 5, wide 19, sprite rotation 11, silhouette 21, band 17, audio 32, sound 32,
+               mp3 35, level editor 11 + 66 + 28, zone box and PNG export 6, importer 15 + 9 + 15, the sound recording of the real game loop (1,759 frames, 0 underruns), the level select with the real
+               audio process (a 7.6 second recording, 0 underruns), the random-input run (146 starts, 102,200 frames, 0 crashed, with the sound driver: peak 29,379 of 32,767)
+      physics comparison with your stage 9b zip:  15,000 frames in 10 places, IDENTICAL (physics numbers every frame, a picture fingerprint every 30th frame; the result file of this build and the
+               recorded one have the same md5).
+  Four older suites needed new numbers because Act 2 is in the table (27 levels instead of 26, a third stop for Arid Valley's Right key, the tunnel's start place, Act 2's 10 missing chunks and no
+  night palette, three sound ids): level select, zone, section and sound.
+  The first full run of this stage was on the same code before --no-tunnel existed; everything ran again after main.py changed.  After the second run I only wrote README.md, CLAUDE.md and this file
+  and added tests/act2_fuzz_run.py (run on its own: 30 starts, 63,000 frames, 0 crashed); the files of the zip are compared with the tested folder one by one.
+  tests/act2_fuzz_run.py (new, in the zip) plays ACT 2 ITSELF with random buttons - the older random-input run only plays the places of Act 1's objects, so it never met the loop, the tunnel,
+  the wire or the boss: 12 starts of Act 2 as it starts, 12 in the boss arena (god mode on and off), 6 of --no-tunnel (free-fly off at a random frame, so he falls, dies and starts again).
+  I broke the new code on purpose, one change at a time in a scratch copy, 36 ways (the tunnel's numbers and walls, the loop, the camera, the hang line's limits, the worm's numbers, the jaw's aim
+  and speed, the random number, the sound ids, the --no-tunnel switch): 35 made a check fail.  The 36th changes nothing (the jaw adds 16 to a counter after the second ball, and nothing reads it
+  again).  One was NOT caught at first: changing the speed of the jaw's balls - the jaw check did not look at their speeds.  I made it stricter (it makes the first pair and compares both speeds
+  with the asm's formula, using the places the jaw and Sonic had when each ball was made); that change and three like it are caught now.
+  NOT checked: how anything SOUNDS (I have no sound card), the game in a real Pygame window (everything ran against my Pillow stand-in; I looked at pictures it drew), any comparison with your ROM,
+  and nobody has played Act 2 with hands on the keys.
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Keep yours:
+      assets_custom/     data_custom/     data/ (Objects.edited.bin ...)     levels_info.py     config.py     (none of these changed in this stage)
+  Merge by hand if you edited the file - the additions are small:
+      game/objects/__init__.py   the import line at the bottom gets two more names at the END of the list:   , wackyhang, wormboss        (keep your own Masher import line as it is)
+      levels.py                  one new table, AVZ_ACT2 (above ZONES), and  acts=[AVZ_ACT1, AVZ_ACT2]  in the entry of zone 0.   If you changed levels.py (new zones), add those two
+                                 things to yours - or send it to me and I put them together.
+      main.py                    only if you edited it: Game.__init__ gets  no_tunnel=False  and  self.no_tunnel,  start_level() gets the 6 lines about it, main() passes
+                                 no_tunnel="--no-tunnel" in sys.argv   (search for "no_tunnel").
+  New files (nothing of yours is in them):
+      game/sonic_tunnel.py     game/objects/wackyhang.py     game/objects/wormboss.py     assets/objects/wormboss.png/.json  and  wormegg.png/.json     tests/act2_checks.py     tests/act2_fuzz_run.py
+      UPDATE_NOTES_stage14.txt
+  Changed:
+      levels.py (Act 2)     main.py (--no-tunnel)     engine/zones.py (wrap_height / tunnel_start are checked)     engine/level.py (the wrap numbers, tunnel_start)
+      engine/collision.py (the chunk row wraps)     engine/graphics.py (the foreground round the seam)     engine/m68k.py (random_number)
+      game/camera.py (the loop, target_max_y)     game/world.py (tunnel Sonic, palette patches, HUD shift, random_number)     game/render.py (the wrap, palette patches, the HUD slide)
+      game/rings.py (rings round the seam)     game/sonic.py (the tunnel mixin)     game/objects/common.py (one helper)     audio/ids.py (three sounds)     tools/export_objects.py (the worm sheets)
+      tests/levelselect_checks.py  zone_checks.py  section_checks.py  sound_checks.py (numbers that Act 2 changed)     README.md     CLAUDE.md
+  Kept:     UPDATE_NOTES_stage10.txt ... UPDATE_NOTES_stage13.txt
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before; Act 1 plays exactly as in stage 13 (the physics comparison proves it).
+  * L in Act 2 opens the level select on it; the debug rewind works in Act 2.
+  * In the level select Right now goes ACT 1 -> ACT 1 SEC 2 -> ACT 2 -> (round) ACT 1 for Arid Valley.
+  * Every object id in your Act 2 object file ($01 $02 $07 $11 $12 $13 $16 $17 $18 $19 $1A $38) has a class in the port, so nothing in Act 2 is an empty labelled box.

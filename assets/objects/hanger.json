@@ -1,0 +1,23 @@
+{
+ "image": "hanger.png",
+ "frames": {
+  "hanger_0": {
+   "x": 0,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "ox": 12,
+   "oy": 12
+  },
+  "hanger_1": {
+   "x": 25,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "ox": 8,
+   "oy": 8
+  }
+ },
+ "night_image": "hanger.night.png",
+ "cave_image": "hanger.cave.png"
+}

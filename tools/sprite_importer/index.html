@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Sprite importer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><strong>Sprite importer</strong><span class="muted">Eggman's Conquest</span></div>
+  <label class="field">Start from
+    <select id="start"></select>
+  </label>
+  <label class="field">Sheet name
+    <input id="sheet-name" type="text" maxlength="48" spellcheck="false" autocomplete="off" placeholder="my_object">
+  </label>
+  <label class="field">Folder
+    <select id="sheet-dir"></select>
+  </label>
+  <span class="spacer"></span>
+  <button id="btn-save" class="primary" type="button">Save&hellip;</button>
+  <button id="btn-quit" type="button" title="Stops the importer (the little program in your terminal)">Close importer</button>
+</header>
+
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+
+<main>
+  <section id="view-pictures" class="view" hidden></section>
+  <section id="view-frames" class="view" hidden></section>
+  <section id="view-anims" class="view" hidden></section>
+  <section id="view-save" class="view" hidden></section>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="drop" hidden>Drop your pictures here</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

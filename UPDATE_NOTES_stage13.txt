@@ -1,0 +1,107 @@
+STAGE 13 - your asm music is read directly, the cave of Arid Valley act 1 (section 2), and its four objects
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py   plays Arid Valley as before.   The cave door is at x $36A0, y $1F0 (stand in front of it, press UP).
+python main.py --level avz1s2   starts IN the cave.   python main.py --level-select   lists it as "ACT 1 SEC 2" (Left / Right on Arid Valley).
+
+WHAT YOU ASKED FOR, IN ORDER
+  "add the cave sections"                               DONE  (the cave of Arid Valley act 1; the part you enter through the door)
+  "make sure the sound driver uses asm music, smps2asm" DONE  (the game reads your SoundDriver/*.asm files and assembles them itself)
+  "act 2"                                               NOT DONE.  I did not start it.
+  "special stage"                                       NOT DONE.  I did not start it.
+  I said in my plan that I would send what works as soon as it works and not make you wait for all four.  Act 2 and the special stage are each big (see "NOT DONE" below) and come as the next stages.
+
+THE ASM MUSIC
+  The game now reads  SoundDriver/s1.sounddriver.asm  (the MusicIndex / SoundIndex tables, every  include "..."  line, the  Music81_Name: dc.b "..."  name lines, the drum table) and the song and sound-effect files it names, written with the smps2asm
+  macros (smpsHeaderFM, smpsSetvoice, smpsLoop ... and dc.b note lines), when it starts.  audio/asmsource.py reads the project, audio/smps_asm.py is a small assembler that knows the macros of _smps2asm_inc.asm.  No 68k assembler is needed.
+  Change a song in asm, start the game, hear the change.
+     config.py   AUDIO_SOURCE = "asm"        (new default)   or "exported" = the saved copy in assets/audio, as in stage 12
+     config.py   AUDIO_ASM_FOLDER = "SoundDriver"            the copy that is next to main.py.  Point it at YOUR folder (r"C:\hack\Conquest\SoundDriver", or the asm project's folder that has a SoundDriver folder in it) to hear the songs you are working on.
+  !! This zip contains a COPY of your SoundDriver folder (4.5 MB: the songs, effects, drums, s1.sounddriver.asm, _smps2asm_inc.asm, MegaPCM.asm) - I took it from the project you uploaded.  If yours is newer, point AUDIO_ASM_FOLDER at yours.
+  If one file does not assemble, the game does not stop: it says which file and line ("Mus - AVZ1.asm:41: unknown macro 'smpsNoSuchMacro'") on the screen and in the console, and plays the saved copy of THAT one song only.  A missing file, a missing drum or a folder with no
+  s1.sounddriver.asm are handled the same way (each says what was wrong).  A song with no  _Name  line is listed by its label in the F8 sound test.
+  What I proved: all 30 songs, 53 sound effects, 13 drums, the SEGA chant and every slot and title come out of your asm files BYTE FOR BYTE like the saved copy (a test compares all of them); a song changed in asm is the song that plays (I changed one by an octave and measured the pitch the
+  driver makes); the saved copy in assets/audio is up to date (a test runs tools/export_audio.py on the shipped asm and compares every file).
+  !! What I could NOT do: LISTEN.  There is no sound card here.  The driver and the chips are the stage 4 ones, which nobody has listened to either.  If a song sounds wrong now but sounded right in stage 12, set AUDIO_SOURCE = "exported" and tell me which song.
+  Reading and assembling everything takes about 0.8 seconds when the game starts.
+
+THE CAVE
+  UP in front of the door: the door animation (62 frames), then the level is rebuilt as SECTION 2 OF ACT 1 (the asm's CurrentIndoorSection = 2): LayoutSec2.bin, Objects1.1.bin (51 objects), RingsSec1.bin, the night palette, Sonic at ($2A0,$EC), the death line at y $818 (PlayerMaxYBounds),
+  the indoor scroll code, the cave's own song (MusicAVZ11) and every sprite sheet in the CAVE's colours (<name>.cave.png - 17 sheets have one).  Lives and score are kept, rings and time start again (like after a death).
+  The zone table has SECTIONS now:  sections={2: dict(...)}  in the entry of an act (levels.py AVZ_ACT1; README "Sections of an act").  A section is the act with the lines of its dict put over it, and gets a level of its own: avz1s2.
+  The level select lists it ("ACT 1 SEC 2"), L inside the cave opens the list on it, the debug rewind works across the door, and the level editor now marks the cave as a level the game can play (its start, limits and FGF / BGB settings come from the game's entry).
+  Dying in the cave restarts the cave.  Debug Ctrl+S in the cave writes  data/avz/Objects1.1.edited.bin  (see "A BUG OF MINE" below).
+
+THE FOUR NEW OBJECTS (each file in game/objects/ starts with a long comment: what it does, how the asm does it, the odd things that were copied on purpose)
+  $0B button + $09 wooden trap door   trapdoor.py    stand on the button: a sound, the pressed picture, and a 1 is written into the object-list entry of the trap door (the room is written into the button's own code) - the door swings open in 42 frames and stays open
+  $14 zip line                        hangerzip.py   grab the handle: it crawls $40 pixels, then carries you along a wire (($0D2C,$02E6) then ($1285,$02D0)), lets you go and breaks up
+  $95 sandworm (x4 in the cave)       sandworm.py    a head and five balls: wait 128 frames, jump 130 pixels, wait 64, turn round ...; sand puffs and splashes.  The head can be destroyed (100 points), the balls hurt and cannot be.
+  The cave also uses 14 kinds of object that were already in (monitors, springs, rocks, flying worms, vines, the swinging platform, quicksand, the skorp, the caterpede, the caterpillar, path swappers, the gimmick, the cave door itself).  None is a stub.
+
+NOT DONE, and I would rather say it than have you find it
+  * ACT 2.  It loops vertically (AVZBackgroundInit sets Screen_Y_wrap_value, Camera_Y_pos_mask, Layout_row_index_mask; this port's camera and collision do not wrap yet), Sonic starts in a tunnel mode (Obj_SonicinTunnel), it has another zip line ($16) and the caterpillar boss ($19),
+    and its layout names chunk numbers its chunk file does not have.  That is a stage of its own.
+  * THE SPECIAL STAGE.  A game mode of its own (the original has GAME_MODE_SPECIAL_STAGE), with its own objects, art, collision and song.  Its door is the $FE door INSIDE the cave, at ($149F, $3F2).
+  * The two doors inside the cave:  $FF at ($1420, $6F0) = "the end of the demo" and $FE = the special stage.  Both say so on the screen ("END OF THE DEMO (the PC version just carries on)", "THE SPECIAL STAGE IS NOT IN THE PC VERSION YET") and give Sonic back where he stood.
+    (The original always rebuilds the level there.  UP held does not take him in a second time: it has to be let go first.)
+  * I have not heard any of the music, and I have not seen the cave in a real Pygame window (everything ran against my Pillow stand-in; I looked at pictures it drew).
+
+THINGS THE ORIGINAL DOES THAT YOU MAY TAKE FOR BUGS - copied on purpose
+  * The button sinks 4 pixels every time it is made again (its init adds 4 to y, unloading writes y back to the entry).
+  * After invincibility or the speed shoes run out INSIDE the cave the OUTDOOR song comes back (the call that restores the music does not do the cave swap that the level start does).  A test checks it.
+  * The sandworm jumps 96 pixels sideways in its first frame (the sand splash hides it), and when Sonic is 296 pixels away it is removed and comes back as a new worm at its start place.
+  * The camera lags behind the zip line when it is fast.
+  * The trap door is a wall 254 pixels high, but its balls hang only below the pivot, so half of the wall cannot be seen.
+
+A BUG OF MINE THAT THE TESTS FOUND ON THE WAY (fixed)
+  With the cave playable, the debug mode's Ctrl+S would have saved the cave's object list as data/avz/Objects.edited.bin - the SAME name the outdoor level uses, so it would have overwritten your saved outdoor edits.  The file is now named after the level's own object file
+  (Objects.bin -> Objects.edited.bin as before; the cave's Objects1.1.bin -> Objects1.1.edited.bin).  A test puts a file of "your edits" where the outdoor one goes and checks it is not touched.
+  Two level editor tests also had numbers that were true only while the cave was not a level (they expected ONE playable level in Arid Valley's zone, and the chunk count of Act 2's art set after the game pads a layout).  Those two tests were corrected; the editor itself did not change.
+
+A SECOND BUG OF MINE, FOUND BY THE LAST FULL RUN (fixed - this one would have hit you)
+  17 of the sprite sheets now have a picture of their own for the cave ("cave_image" in the sheet's .json, and  <name>.cave.png ).  The SPRITE IMPORTER (tools/sprite_importer.py + the page) did not know about it.  Open a sheet, re-draw one frame, press Save: it wrote the day picture and the night
+  picture, but it did not write the cave picture, and the game (which refuses a custom sheet with a missing night or cave picture, on purpose, so that you never see a half-painted sheet) would have said "its cave picture ... is missing".  The browser test of the importer caught it (3 of its 13 checks failed).
+  Now the importer keeps the cave pictures: a frame you did not touch keeps the game's cave picture, a frame you bring in from a file has none and is drawn in its own colours in the cave (the same as at night), "Put the game's picture back" brings back day + night + cave, and the new
+  panel "In the cave" on the Save tab shows which frames have one.  A saved sheet writes  <name>.cave.png  (an old one is deleted when no frame has a cave picture any more); the server checks the cave picture's name, size and presence like it does for the night one.
+  Tests: importer_checks 15 (cave cases: loader says "missing cave picture" / "wrong cave size" with the message itself checked, /api/info, save with day + night + cave, 4 new bad-save kinds, stale file removal, revert) and importer_browser 15 (round trip of all 28 sheets compares the cave pictures; re-draw, variants, put-back, a sheet without cave pictures).
+  And one test mistake of mine: the sound tests (audio, mp3) expected the player's first message to be "ready"; the player has said which music library it loaded first since the asm music went in, so the test waited for a message that never came and the whole run hung.  The tests now read both messages in order (and cannot hang any more).  The player itself was right.
+
+HOW I CHECKED IT
+  One full run of every test suite, one at a time, on the files of this zip extracted into an empty folder, with OBJ_EDITOR set to the ObjEditorFinal.py you uploaded.  ALL of them passed:
+      new:     section 20, sandworm 13, asm music 14  (47 checks)
+      older:   level select 19 (+ 1 with the real audio process), zone 27, object format 16, object 154, debug, loader 5, wide 19, sprite rotation 11, silhouette 21, band 17, audio 32, sound 32, mp3 35,
+               level editor 11 + 66 + 28, zone box and PNG export 6, importer 15 + 9 + 15
+      random-input run:  146 starts, 102,200 frames, 0 crashed, with the sound driver on (peak 29,379 of 32,767, every block the right size)
+      sound recording of the real game loop:  2,027 frames, 0 underruns
+      physics comparison with your stage 9b zip:  15,000 frames in 10 places, IDENTICAL (the numbers of every frame, and a picture fingerprint every 30th frame); the result file of this build and the one recorded from the 9b zip are byte for byte the same file.
+  It was the SECOND full run.  The first one is where the two mistakes above showed up (the importer, 3 of its 13 browser checks; the sound tests that hung).  I fixed them and ran everything again from a new copy.
+  I also broke the new code on purpose, one change at a time in a scratch copy, and the suite for that part had to go red:  41 ways in the cave / asm music / objects (39 made a check fail; the other 2 are changes that do nothing: a title that is set again right after, an integer division that gives the same number)
+  and 17 ways in the importer's cave pictures (all 17 made a check fail - two of them only after I made a check stricter, because my first test let them through).  Where a check was too weak I made it exact instead of leaving it.
+  After the run I changed only README.md and this file (I compared the zip with the tested copy file by file).  Every other file in the zip is byte for byte the one that was tested.
+  NOT checked: how anything SOUNDS, and the game in a real Pygame window (see NOT DONE above).
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Keep yours:
+      assets_custom/     data_custom/     data/ (Objects.edited.bin ...)     levels_info.py     (not changed in this stage)
+  Merge by hand if you edited the file - the additions are small:
+      game/objects/__init__.py   the import line at the bottom gets three more names at the END of the list:   , trapdoor, hangerzip, sandworm        (keep your own Masher import line as it is)
+      config.py                  OPTIONAL: the two new settings after the AUDIO_ lines:   AUDIO_SOURCE = "asm"    and    AUDIO_ASM_FOLDER = "SoundDriver"      (a config.py without them works: main.py reads them with defaults, "asm" and "SoundDriver")
+      levels.py                  AVZ_ACT1 gets  sections={2: dict(...)}  (the cave; see the file), zone_act() pops "sections", and a comment.   If you changed levels.py (new zones), add those lines to yours - or send it to me and I put them together.
+  New files (nothing of yours is in them):
+      SoundDriver/   (a copy of your asm sound driver folder)     audio/asmsource.py     audio/smps_asm.py     game/objects/trapdoor.py     game/objects/hangerzip.py     game/objects/sandworm.py
+      assets/objects/button.*  hanger.*  and  *.cave.png (17 sheets)     tests/section_checks.py  sandworm_checks.py  asm_music_checks.py     UPDATE_NOTES_stage13.txt
+  Changed:
+      main.py (game.follow_level, sections, the audio settings)     engine/zones.py (sections)     engine/level.py (Level.for_section, the cave theme, the chunk padding)     engine/sprites.py + engine/assets.py (the cave pictures)     game/world.py (enter_section, reload)
+      game/levelselect.py (section entries)     game/render.py (the theme)     game/debug.py (Ctrl+S names)     game/sonic.py (no_animation: the zip line)     game/sound.py + audio/data.py + audio/player.py (the asm library)
+      game/objects/cavesegmenter.py (the rebuild)     game/objects/common.py (one helper)     tools/export_objects.py + tools/sprite_tools.py (the cave sheets, the sandworm's second palette line)     tools/export_audio.py + tools/render_song.py + tools/smps_asm.py
+      levels.py     config.py     assets/objects/*.json (the cave picture names; sandworm.png / sandworm.night.png got a second palette line: the first nine frames are byte for byte what they were)
+      tools/sprite_importer.py + tools/sprite_importer/store.js  sheetio.js  view_frames.js  view_save.js (the cave pictures, see "A SECOND BUG OF MINE")
+      tests/levelselect_checks.py  zone_checks.py  leveledit_checks.py  leveledit_js_checks.py (numbers that the cave changed)     tests/importer_checks.py  importer_browser_checks.py (cave cases)     tests/audio_checks.py  mp3_checks.py (the two-message start)     README.md     CLAUDE.md
+  Kept:     UPDATE_NOTES_stage10.txt  UPDATE_NOTES_stage11.txt  UPDATE_NOTES_stage12.txt
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before.  The physics comparison with the stage 9b zip is byte for byte the same as in stage 12 (the file made from this build equals the file recorded from stage 9b).
+  * A level you leave with L is not kept; Start in the list always starts the level (or the section) from its beginning.
+  * If the game says a song "plays from the saved copy", look at the line it names: it is a macro or a file this version of the little assembler does not know, or a typo.  Send me the line if you think the asm is right.

@@ -1,0 +1,23 @@
+{
+ "_about": "Ani_objTonBo (s2.asm ~49770).  The body shows picture 1 all the time; the wings (an object of their own) flap between pictures 2 and 3, 3 ticks each (the script's delay is 2).",
+ "body": {
+  "ticks": 1,
+  "frames": [
+   "tonbo_1@1"
+  ]
+ },
+ "wings": {
+  "ticks": 3,
+  "frames": [
+   "tonbo_2",
+   "tonbo_3"
+  ]
+ },
+ "_about_posh": "Ani_objPoshBee (s2.asm ~49777): the body shows picture 4 (palette line 1) all the time.",
+ "posh": {
+  "ticks": 1,
+  "frames": [
+   "tonbo_4@1"
+  ]
+ }
+}

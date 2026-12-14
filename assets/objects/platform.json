@@ -1,0 +1,23 @@
+{
+ "image": "platform.png",
+ "frames": {
+  "ptfm_1": {
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 80,
+   "ox": 24,
+   "oy": 32
+  },
+  "ptfm_2": {
+   "x": 65,
+   "y": 0,
+   "w": 64,
+   "h": 16,
+   "ox": 24,
+   "oy": 32
+  }
+ },
+ "night_image": "platform.night.png",
+ "cave_image": "platform.cave.png"
+}

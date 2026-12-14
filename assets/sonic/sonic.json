@@ -1,0 +1,1861 @@
+{
+ "image": "sonic.png",
+ "frames": {
+  "death_1": {
+   "x": 287,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "death_2": {
+   "x": 255,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "hpz_00": {
+   "x": 683,
+   "y": 196,
+   "w": 48,
+   "h": 24,
+   "ox": 24,
+   "oy": 12
+  },
+  "hpz_01": {
+   "x": 328,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "hpz_02": {
+   "x": 369,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 24,
+   "oy": 24
+  },
+  "hpz_03": {
+   "x": 288,
+   "y": 65,
+   "w": 48,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "hpz_04": {
+   "x": 337,
+   "y": 65,
+   "w": 56,
+   "h": 40,
+   "ox": 28,
+   "oy": 20
+  },
+  "hpz_05": {
+   "x": 41,
+   "y": 0,
+   "w": 48,
+   "h": 56,
+   "ox": 24,
+   "oy": 28
+  },
+  "hpz_06": {
+   "x": 90,
+   "y": 0,
+   "w": 48,
+   "h": 56,
+   "ox": 24,
+   "oy": 28
+  },
+  "hpz_07": {
+   "x": 0,
+   "y": 0,
+   "w": 40,
+   "h": 64,
+   "ox": 20,
+   "oy": 32
+  },
+  "hpz_08": {
+   "x": 394,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "hurt_1": {
+   "x": 837,
+   "y": 155,
+   "w": 48,
+   "h": 32,
+   "ox": 24,
+   "oy": 16
+  },
+  "hurt_2": {
+   "x": 886,
+   "y": 155,
+   "w": 48,
+   "h": 32,
+   "ox": 24,
+   "oy": 16
+  },
+  "main_00": {
+   "x": 427,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 18
+  },
+  "main_01": {
+   "x": 460,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 18
+  },
+  "main_02": {
+   "x": 493,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 20,
+   "oy": 18
+  },
+  "main_03": {
+   "x": 526,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 20,
+   "oy": 18
+  },
+  "main_04": {
+   "x": 559,
+   "y": 65,
+   "w": 40,
+   "h": 40,
+   "ox": 26,
+   "oy": 17
+  },
+  "main_05": {
+   "x": 418,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 25,
+   "oy": 21
+  },
+  "main_06": {
+   "x": 459,
+   "y": 0,
+   "w": 32,
+   "h": 48,
+   "ox": 16,
+   "oy": 24
+  },
+  "main_07": {
+   "x": 600,
+   "y": 65,
+   "w": 40,
+   "h": 40,
+   "ox": 19,
+   "oy": 16
+  },
+  "main_08": {
+   "x": 492,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 24,
+   "oy": 20
+  },
+  "main_09": {
+   "x": 641,
+   "y": 65,
+   "w": 48,
+   "h": 40,
+   "ox": 22,
+   "oy": 17
+  },
+  "main_0A": {
+   "x": 690,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 20,
+   "oy": 18
+  },
+  "main_0B": {
+   "x": 723,
+   "y": 65,
+   "w": 48,
+   "h": 40,
+   "ox": 36,
+   "oy": 19
+  },
+  "main_0C": {
+   "x": 772,
+   "y": 65,
+   "w": 40,
+   "h": 40,
+   "ox": 33,
+   "oy": 18
+  },
+  "main_0D": {
+   "x": 813,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 22,
+   "oy": 16
+  },
+  "main_0E": {
+   "x": 846,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 19,
+   "oy": 20
+  },
+  "main_0F": {
+   "x": 541,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "main_10": {
+   "x": 879,
+   "y": 65,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 21
+  },
+  "main_11": {
+   "x": 920,
+   "y": 65,
+   "w": 40,
+   "h": 40,
+   "ox": 15,
+   "oy": 25
+  },
+  "main_12": {
+   "x": 139,
+   "y": 0,
+   "w": 40,
+   "h": 56,
+   "ox": 20,
+   "oy": 29
+  },
+  "main_13": {
+   "x": 180,
+   "y": 0,
+   "w": 32,
+   "h": 56,
+   "ox": 16,
+   "oy": 29
+  },
+  "main_14": {
+   "x": 213,
+   "y": 0,
+   "w": 40,
+   "h": 56,
+   "ox": 28,
+   "oy": 29
+  },
+  "main_15": {
+   "x": 254,
+   "y": 0,
+   "w": 32,
+   "h": 56,
+   "ox": 16,
+   "oy": 34
+  },
+  "main_16": {
+   "x": 961,
+   "y": 65,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_17": {
+   "x": 0,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_18": {
+   "x": 33,
+   "y": 114,
+   "w": 24,
+   "h": 40,
+   "ox": 12,
+   "oy": 20
+  },
+  "main_19": {
+   "x": 58,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_1A": {
+   "x": 935,
+   "y": 155,
+   "w": 24,
+   "h": 32,
+   "ox": 12,
+   "oy": 16
+  },
+  "main_1B": {
+   "x": 960,
+   "y": 155,
+   "w": 16,
+   "h": 32,
+   "ox": 8,
+   "oy": 16
+  },
+  "main_1C": {
+   "x": 732,
+   "y": 196,
+   "w": 16,
+   "h": 24,
+   "ox": 8,
+   "oy": 12
+  },
+  "main_1D": {
+   "x": 749,
+   "y": 196,
+   "w": 8,
+   "h": 16,
+   "ox": 4,
+   "oy": 8
+  },
+  "main_1E": {
+   "x": 91,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_1F": {
+   "x": 124,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 15,
+   "oy": 20
+  },
+  "main_20": {
+   "x": 157,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_21": {
+   "x": 190,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "main_22": {
+   "x": 977,
+   "y": 155,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_23": {
+   "x": 0,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_24": {
+   "x": 33,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_25": {
+   "x": 66,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_26": {
+   "x": 99,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_27": {
+   "x": 132,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 7
+  },
+  "main_28": {
+   "x": 165,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 18,
+   "oy": 12
+  },
+  "main_29": {
+   "x": 198,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 22,
+   "oy": 12
+  },
+  "peel_1": {
+   "x": 223,
+   "y": 114,
+   "w": 48,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "peel_2": {
+   "x": 272,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 18,
+   "oy": 20
+  },
+  "peel_3": {
+   "x": 313,
+   "y": 114,
+   "w": 56,
+   "h": 40,
+   "ox": 23,
+   "oy": 20
+  },
+  "peel_4": {
+   "x": 370,
+   "y": 114,
+   "w": 48,
+   "h": 40,
+   "ox": 22,
+   "oy": 20
+  },
+  "push_1": {
+   "x": 419,
+   "y": 114,
+   "w": 32,
+   "h": 40,
+   "ox": 22,
+   "oy": 18
+  },
+  "push_2": {
+   "x": 452,
+   "y": 114,
+   "w": 24,
+   "h": 40,
+   "ox": 13,
+   "oy": 17
+  },
+  "push_3": {
+   "x": 477,
+   "y": 114,
+   "w": 24,
+   "h": 40,
+   "ox": 14,
+   "oy": 17
+  },
+  "push_4": {
+   "x": 502,
+   "y": 114,
+   "w": 24,
+   "h": 40,
+   "ox": 13,
+   "oy": 18
+  },
+  "roll_1": {
+   "x": 231,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 15,
+   "oy": 17
+  },
+  "roll_2": {
+   "x": 264,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 16,
+   "oy": 16
+  },
+  "roll_3": {
+   "x": 297,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 18,
+   "oy": 16
+  },
+  "roll_4": {
+   "x": 330,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 17,
+   "oy": 17
+  },
+  "roll_5": {
+   "x": 363,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 17,
+   "oy": 16
+  },
+  "roll_blank": {
+   "x": 396,
+   "y": 196,
+   "w": 32,
+   "h": 32,
+   "ox": 14,
+   "oy": 15
+  },
+  "run45_1": {
+   "x": 582,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 23,
+   "oy": 25
+  },
+  "run45_2": {
+   "x": 631,
+   "y": 0,
+   "w": 56,
+   "h": 48,
+   "ox": 24,
+   "oy": 22
+  },
+  "run45_3": {
+   "x": 527,
+   "y": 114,
+   "w": 56,
+   "h": 40,
+   "ox": 27,
+   "oy": 20
+  },
+  "run45_4": {
+   "x": 688,
+   "y": 0,
+   "w": 56,
+   "h": 48,
+   "ox": 31,
+   "oy": 24
+  },
+  "run45c_1": {
+   "x": 745,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 24,
+   "oy": 24
+  },
+  "run45c_2": {
+   "x": 794,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 24,
+   "oy": 24
+  },
+  "run45c_3": {
+   "x": 843,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "run45c_4": {
+   "x": 884,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "ox": 21,
+   "oy": 24
+  },
+  "run90_1": {
+   "x": 584,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "run90_2": {
+   "x": 933,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 19,
+   "oy": 28
+  },
+  "run90_3": {
+   "x": 625,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "run90_4": {
+   "x": 666,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 19,
+   "oy": 20
+  },
+  "run_1": {
+   "x": 707,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "run_2": {
+   "x": 748,
+   "y": 114,
+   "w": 48,
+   "h": 40,
+   "ox": 22,
+   "oy": 20
+  },
+  "run_3": {
+   "x": 974,
+   "y": 0,
+   "w": 40,
+   "h": 48,
+   "ox": 21,
+   "oy": 25
+  },
+  "run_4": {
+   "x": 797,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "superrun_1": {
+   "x": 838,
+   "y": 114,
+   "w": 48,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "superrun_2": {
+   "x": 887,
+   "y": 114,
+   "w": 40,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "superrun_3": {
+   "x": 928,
+   "y": 114,
+   "w": 56,
+   "h": 40,
+   "ox": 31,
+   "oy": 20
+  },
+  "superrun_4": {
+   "x": 0,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "trans_00": {
+   "x": 41,
+   "y": 155,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "trans_01": {
+   "x": 74,
+   "y": 155,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "trans_02": {
+   "x": 0,
+   "y": 65,
+   "w": 32,
+   "h": 48,
+   "ox": 16,
+   "oy": 24
+  },
+  "trans_03": {
+   "x": 33,
+   "y": 65,
+   "w": 32,
+   "h": 48,
+   "ox": 16,
+   "oy": 24
+  },
+  "trans_04": {
+   "x": 66,
+   "y": 65,
+   "w": 32,
+   "h": 48,
+   "ox": 16,
+   "oy": 24
+  },
+  "trans_05": {
+   "x": 107,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "trans_06": {
+   "x": 429,
+   "y": 196,
+   "w": 40,
+   "h": 32,
+   "ox": 20,
+   "oy": 16
+  },
+  "trans_07": {
+   "x": 148,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "trans_08": {
+   "x": 99,
+   "y": 65,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "walk45_1": {
+   "x": 140,
+   "y": 65,
+   "w": 32,
+   "h": 48,
+   "ox": 16,
+   "oy": 24
+  },
+  "walk45_2": {
+   "x": 189,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk45_3": {
+   "x": 230,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk45_4": {
+   "x": 173,
+   "y": 65,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "walk45_5": {
+   "x": 214,
+   "y": 65,
+   "w": 40,
+   "h": 48,
+   "ox": 20,
+   "oy": 24
+  },
+  "walk45_6": {
+   "x": 271,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 16,
+   "oy": 20
+  },
+  "walk45c_1": {
+   "x": 470,
+   "y": 196,
+   "w": 48,
+   "h": 32,
+   "ox": 24,
+   "oy": 16
+  },
+  "walk45c_2": {
+   "x": 312,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk45c_3": {
+   "x": 353,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk45c_4": {
+   "x": 394,
+   "y": 155,
+   "w": 48,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "walk45c_5": {
+   "x": 443,
+   "y": 155,
+   "w": 48,
+   "h": 40,
+   "ox": 24,
+   "oy": 20
+  },
+  "walk45c_6": {
+   "x": 519,
+   "y": 196,
+   "w": 40,
+   "h": 32,
+   "ox": 20,
+   "oy": 16
+  },
+  "walk90_1": {
+   "x": 492,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk90_2": {
+   "x": 560,
+   "y": 196,
+   "w": 40,
+   "h": 32,
+   "ox": 20,
+   "oy": 16
+  },
+  "walk90_3": {
+   "x": 533,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk90_4": {
+   "x": 574,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 20
+  },
+  "walk90_5": {
+   "x": 601,
+   "y": 196,
+   "w": 40,
+   "h": 32,
+   "ox": 20,
+   "oy": 16
+  },
+  "walk90_6": {
+   "x": 615,
+   "y": 155,
+   "w": 32,
+   "h": 40,
+   "ox": 16,
+   "oy": 17
+  },
+  "walk_1": {
+   "x": 648,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 14
+  },
+  "walk_2": {
+   "x": 689,
+   "y": 155,
+   "w": 32,
+   "h": 40,
+   "ox": 10,
+   "oy": 14
+  },
+  "walk_3": {
+   "x": 722,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 22,
+   "oy": 14
+  },
+  "walk_4": {
+   "x": 763,
+   "y": 155,
+   "w": 40,
+   "h": 40,
+   "ox": 20,
+   "oy": 14
+  },
+  "walk_5": {
+   "x": 804,
+   "y": 155,
+   "w": 32,
+   "h": 40,
+   "ox": 10,
+   "oy": 14
+  },
+  "walk_6": {
+   "x": 642,
+   "y": 196,
+   "w": 40,
+   "h": 32,
+   "ox": 19,
+   "oy": 13
+  }
+ },
+ "legacy": [
+  {
+   "entry": 0,
+   "offset": "0x0000",
+   "art": "ArtUnc_Sonic",
+   "dplc_set": "MapRUnc_Sonic",
+   "frames": [
+    "main_00",
+    "main_01",
+    "main_02",
+    "main_03",
+    "main_04",
+    "main_05",
+    "main_06",
+    "main_07",
+    "main_08",
+    "main_09",
+    "main_0A",
+    "main_0B",
+    "main_0C",
+    "main_0D",
+    "main_0E",
+    "main_0F",
+    "main_10",
+    "main_11",
+    "main_12",
+    "main_13",
+    "main_14",
+    "main_15",
+    "main_16",
+    "main_17",
+    "main_18",
+    "main_19",
+    "main_1A",
+    "main_1B",
+    "main_1C",
+    "main_1D",
+    "main_1E",
+    "main_1F",
+    "main_20",
+    "main_21",
+    "main_22",
+    "main_23",
+    "main_24",
+    "main_25",
+    "main_26",
+    "main_27",
+    "main_28",
+    "main_29"
+   ]
+  },
+  {
+   "entry": 1,
+   "offset": "0x000E",
+   "art": "ArtUnc_SonicAnimationTransitions",
+   "dplc_set": "DPLCSonicAnimationTransition",
+   "frames": [
+    "trans_00",
+    "trans_01",
+    "trans_02",
+    "trans_03",
+    "trans_04",
+    "trans_05",
+    "trans_06",
+    "trans_07",
+    "trans_08"
+   ]
+  },
+  {
+   "entry": 2,
+   "offset": "0x001C",
+   "art": "ArtUnc_SonicRollFrame1",
+   "dplc_set": null,
+   "frames": [
+    "roll_1"
+   ]
+  },
+  {
+   "entry": 3,
+   "offset": "0x002A",
+   "art": "ArtUnc_SonicRollFrame2",
+   "dplc_set": null,
+   "frames": [
+    "roll_2"
+   ]
+  },
+  {
+   "entry": 4,
+   "offset": "0x0038",
+   "art": "ArtUnc_SonicRollFrame3",
+   "dplc_set": null,
+   "frames": [
+    "roll_3"
+   ]
+  },
+  {
+   "entry": 5,
+   "offset": "0x0046",
+   "art": "ArtUnc_SonicRollFrame4",
+   "dplc_set": null,
+   "frames": [
+    "roll_4"
+   ]
+  },
+  {
+   "entry": 6,
+   "offset": "0x0054",
+   "art": "ArtUnc_SonicRollBlanked",
+   "dplc_set": null,
+   "frames": [
+    "roll_blank"
+   ]
+  },
+  {
+   "entry": 7,
+   "offset": "0x0062",
+   "art": "ArtUnc_SonicRollFrame5",
+   "dplc_set": null,
+   "frames": [
+    "roll_5"
+   ]
+  },
+  {
+   "entry": 8,
+   "offset": "0x0070",
+   "art": "ArtUnc_SonicRunFrame1",
+   "dplc_set": null,
+   "frames": [
+    "run_1"
+   ]
+  },
+  {
+   "entry": 9,
+   "offset": "0x007E",
+   "art": "ArtUnc_SonicRunFrame2",
+   "dplc_set": null,
+   "frames": [
+    "run_2"
+   ]
+  },
+  {
+   "entry": 10,
+   "offset": "0x008C",
+   "art": "ArtUnc_SonicRunFrame3",
+   "dplc_set": null,
+   "frames": [
+    "run_3"
+   ]
+  },
+  {
+   "entry": 11,
+   "offset": "0x009A",
+   "art": "ArtUnc_SonicRunFrame4",
+   "dplc_set": null,
+   "frames": [
+    "run_4"
+   ]
+  },
+  {
+   "entry": 12,
+   "offset": "0x00A8",
+   "art": "ArtUnc_SonicRunDegree45Frame1",
+   "dplc_set": null,
+   "frames": [
+    "run45_1"
+   ]
+  },
+  {
+   "entry": 13,
+   "offset": "0x00B6",
+   "art": "ArtUnc_SonicRunDegree45Frame2",
+   "dplc_set": null,
+   "frames": [
+    "run45_2"
+   ]
+  },
+  {
+   "entry": 14,
+   "offset": "0x00C4",
+   "art": "ArtUnc_SonicRunDegree45Frame3",
+   "dplc_set": null,
+   "frames": [
+    "run45_3"
+   ]
+  },
+  {
+   "entry": 15,
+   "offset": "0x00D2",
+   "art": "ArtUnc_SonicRunDegree45Frame4",
+   "dplc_set": null,
+   "frames": [
+    "run45_4"
+   ]
+  },
+  {
+   "entry": 16,
+   "offset": "0x00E0",
+   "art": "ArtUnc_SonicRunDegree90Frame1",
+   "dplc_set": null,
+   "frames": [
+    "run90_1"
+   ]
+  },
+  {
+   "entry": 17,
+   "offset": "0x00EE",
+   "art": "ArtUnc_SonicRunDegree90Frame2",
+   "dplc_set": null,
+   "frames": [
+    "run90_2"
+   ]
+  },
+  {
+   "entry": 18,
+   "offset": "0x00FC",
+   "art": "ArtUnc_SonicRunDegree90Frame3",
+   "dplc_set": null,
+   "frames": [
+    "run90_3"
+   ]
+  },
+  {
+   "entry": 19,
+   "offset": "0x010A",
+   "art": "ArtUnc_SonicRunDegree90Frame4",
+   "dplc_set": null,
+   "frames": [
+    "run90_4"
+   ]
+  },
+  {
+   "entry": 20,
+   "offset": "0x0118",
+   "art": "ArtUnc_Sonic45CellingRunFrame1",
+   "dplc_set": null,
+   "frames": [
+    "run45c_1"
+   ]
+  },
+  {
+   "entry": 21,
+   "offset": "0x0126",
+   "art": "ArtUnc_Sonic45CellingRunFrame2",
+   "dplc_set": null,
+   "frames": [
+    "run45c_2"
+   ]
+  },
+  {
+   "entry": 22,
+   "offset": "0x0134",
+   "art": "ArtUnc_Sonic45CellingRunFrame3",
+   "dplc_set": null,
+   "frames": [
+    "run45c_3"
+   ]
+  },
+  {
+   "entry": 23,
+   "offset": "0x0142",
+   "art": "ArtUnc_Sonic45CellingRunFrame4",
+   "dplc_set": null,
+   "frames": [
+    "run45c_4"
+   ]
+  },
+  {
+   "entry": 24,
+   "offset": "0x0150",
+   "art": "ArtUnc_SonicHurt",
+   "dplc_set": null,
+   "frames": [
+    "hurt_1"
+   ]
+  },
+  {
+   "entry": 25,
+   "offset": "0x015E",
+   "art": "ArtUnc_SonicDeath",
+   "dplc_set": null,
+   "frames": [
+    "death_1"
+   ]
+  },
+  {
+   "entry": 26,
+   "offset": "0x016C",
+   "art": "ArtUnc_SonicDeath2",
+   "dplc_set": null,
+   "frames": [
+    "death_2"
+   ]
+  },
+  {
+   "entry": 27,
+   "offset": "0x017A",
+   "art": "ArtUnc_SonicPush1",
+   "dplc_set": null,
+   "frames": [
+    "push_1"
+   ]
+  },
+  {
+   "entry": 28,
+   "offset": "0x0188",
+   "art": "ArtUnc_SonicPush2",
+   "dplc_set": null,
+   "frames": [
+    "push_2"
+   ]
+  },
+  {
+   "entry": 29,
+   "offset": "0x0196",
+   "art": "ArtUnc_SonicPush3",
+   "dplc_set": null,
+   "frames": [
+    "push_3"
+   ]
+  },
+  {
+   "entry": 30,
+   "offset": "0x01A4",
+   "art": "ArtUnc_SonicPush4",
+   "dplc_set": null,
+   "frames": [
+    "push_4"
+   ]
+  },
+  {
+   "entry": 31,
+   "offset": "0x01B2",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 32,
+   "offset": "0x01C0",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 33,
+   "offset": "0x01CE",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 34,
+   "offset": "0x01DC",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 35,
+   "offset": "0x01EA",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 36,
+   "offset": "0x01F8",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 37,
+   "offset": "0x0206",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 38,
+   "offset": "0x0214",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 39,
+   "offset": "0x0222",
+   "art": "ArtUnc_SonicHPZAnimationSet",
+   "dplc_set": "DPLCSet2SonicHpzAnimation",
+   "frames": [
+    "hpz_00",
+    "hpz_01",
+    "hpz_02",
+    "hpz_03",
+    "hpz_04",
+    "hpz_05",
+    "hpz_06",
+    "hpz_07",
+    "hpz_08"
+   ]
+  },
+  {
+   "entry": 40,
+   "offset": "0x0230",
+   "art": "ArtUnc_Sonic",
+   "dplc_set": "MapRUnc_Sonic",
+   "frames": [
+    "main_00",
+    "main_01",
+    "main_02",
+    "main_03",
+    "main_04",
+    "main_05",
+    "main_06",
+    "main_07",
+    "main_08",
+    "main_09",
+    "main_0A",
+    "main_0B",
+    "main_0C",
+    "main_0D",
+    "main_0E",
+    "main_0F",
+    "main_10",
+    "main_11",
+    "main_12",
+    "main_13",
+    "main_14",
+    "main_15",
+    "main_16",
+    "main_17",
+    "main_18",
+    "main_19",
+    "main_1A",
+    "main_1B",
+    "main_1C",
+    "main_1D",
+    "main_1E",
+    "main_1F",
+    "main_20",
+    "main_21",
+    "main_22",
+    "main_23",
+    "main_24",
+    "main_25",
+    "main_26",
+    "main_27",
+    "main_28",
+    "main_29"
+   ]
+  },
+  {
+   "entry": 41,
+   "offset": "0x023E",
+   "art": "ArtUnc_Sonic",
+   "dplc_set": "MapRUnc_Sonic",
+   "frames": [
+    "main_00",
+    "main_01",
+    "main_02",
+    "main_03",
+    "main_04",
+    "main_05",
+    "main_06",
+    "main_07",
+    "main_08",
+    "main_09",
+    "main_0A",
+    "main_0B",
+    "main_0C",
+    "main_0D",
+    "main_0E",
+    "main_0F",
+    "main_10",
+    "main_11",
+    "main_12",
+    "main_13",
+    "main_14",
+    "main_15",
+    "main_16",
+    "main_17",
+    "main_18",
+    "main_19",
+    "main_1A",
+    "main_1B",
+    "main_1C",
+    "main_1D",
+    "main_1E",
+    "main_1F",
+    "main_20",
+    "main_21",
+    "main_22",
+    "main_23",
+    "main_24",
+    "main_25",
+    "main_26",
+    "main_27",
+    "main_28",
+    "main_29"
+   ]
+  },
+  {
+   "entry": 42,
+   "offset": "0x024C",
+   "art": "ArtUnc_SonicWalkFrame1",
+   "dplc_set": null,
+   "frames": [
+    "walk_1"
+   ]
+  },
+  {
+   "entry": 43,
+   "offset": "0x025A",
+   "art": "ArtUnc_SonicWalkFrame2",
+   "dplc_set": null,
+   "frames": [
+    "walk_2"
+   ]
+  },
+  {
+   "entry": 44,
+   "offset": "0x0268",
+   "art": "ArtUnc_SonicWalkFrame3",
+   "dplc_set": null,
+   "frames": [
+    "walk_3"
+   ]
+  },
+  {
+   "entry": 45,
+   "offset": "0x0276",
+   "art": "ArtUnc_SonicWalkFrame4",
+   "dplc_set": null,
+   "frames": [
+    "walk_4"
+   ]
+  },
+  {
+   "entry": 46,
+   "offset": "0x0284",
+   "art": "ArtUnc_SonicWalkFrame5",
+   "dplc_set": null,
+   "frames": [
+    "walk_5"
+   ]
+  },
+  {
+   "entry": 47,
+   "offset": "0x0292",
+   "art": "ArtUnc_SonicWalkFrame6",
+   "dplc_set": null,
+   "frames": [
+    "walk_6"
+   ]
+  },
+  {
+   "entry": 48,
+   "offset": "0x02A0",
+   "art": "ArtUnc_SonicWalkFrame1_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_1"
+   ]
+  },
+  {
+   "entry": 49,
+   "offset": "0x02AE",
+   "art": "ArtUnc_SonicWalkFrame2_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_2"
+   ]
+  },
+  {
+   "entry": 50,
+   "offset": "0x02BC",
+   "art": "ArtUnc_SonicWalkFrame3_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_3"
+   ]
+  },
+  {
+   "entry": 51,
+   "offset": "0x02CA",
+   "art": "ArtUnc_SonicWalkFrame4_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_4"
+   ]
+  },
+  {
+   "entry": 52,
+   "offset": "0x02D8",
+   "art": "ArtUnc_SonicWalkFrame5_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_5"
+   ]
+  },
+  {
+   "entry": 53,
+   "offset": "0x02E6",
+   "art": "ArtUnc_SonicWalkFrame6_45",
+   "dplc_set": null,
+   "frames": [
+    "walk45_6"
+   ]
+  },
+  {
+   "entry": 54,
+   "offset": "0x02F4",
+   "art": "ArtUnc_SonicWalkFrame1_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_1"
+   ]
+  },
+  {
+   "entry": 55,
+   "offset": "0x0302",
+   "art": "ArtUnc_SonicWalkFrame2_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_2"
+   ]
+  },
+  {
+   "entry": 56,
+   "offset": "0x0310",
+   "art": "ArtUnc_SonicWalkFrame3_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_3"
+   ]
+  },
+  {
+   "entry": 57,
+   "offset": "0x031E",
+   "art": "ArtUnc_SonicWalkFrame4_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_4"
+   ]
+  },
+  {
+   "entry": 58,
+   "offset": "0x032C",
+   "art": "ArtUnc_SonicWalkFrame5_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_5"
+   ]
+  },
+  {
+   "entry": 59,
+   "offset": "0x033A",
+   "art": "ArtUnc_SonicWalkFrame6_90",
+   "dplc_set": null,
+   "frames": [
+    "walk90_6"
+   ]
+  },
+  {
+   "entry": 60,
+   "offset": "0x0348",
+   "art": "ArtUnc_SonicWalkFrame1_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_1"
+   ]
+  },
+  {
+   "entry": 61,
+   "offset": "0x0356",
+   "art": "ArtUnc_SonicWalkFrame2_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_2"
+   ]
+  },
+  {
+   "entry": 62,
+   "offset": "0x0364",
+   "art": "ArtUnc_SonicWalkFrame3_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_3"
+   ]
+  },
+  {
+   "entry": 63,
+   "offset": "0x0372",
+   "art": "ArtUnc_SonicWalkFrame4_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_4"
+   ]
+  },
+  {
+   "entry": 64,
+   "offset": "0x0380",
+   "art": "ArtUnc_SonicWalkFrame5_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_5"
+   ]
+  },
+  {
+   "entry": 65,
+   "offset": "0x038E",
+   "art": "ArtUnc_SonicWalkFrame6_45C",
+   "dplc_set": null,
+   "frames": [
+    "walk45c_6"
+   ]
+  },
+  {
+   "entry": 66,
+   "offset": "0x039C",
+   "art": "ArtUnc_SonicHurt2",
+   "dplc_set": null,
+   "frames": [
+    "hurt_2"
+   ]
+  },
+  {
+   "entry": 67,
+   "offset": "0x03AA",
+   "art": "ArtUnc_SuperRunSonic1",
+   "dplc_set": null,
+   "frames": [
+    "superrun_1"
+   ]
+  },
+  {
+   "entry": 68,
+   "offset": "0x03B8",
+   "art": "ArtUnc_SuperRunSonic2",
+   "dplc_set": null,
+   "frames": [
+    "superrun_2"
+   ]
+  },
+  {
+   "entry": 69,
+   "offset": "0x03C6",
+   "art": "ArtUnc_SuperRunSonic3",
+   "dplc_set": null,
+   "frames": [
+    "superrun_3"
+   ]
+  },
+  {
+   "entry": 70,
+   "offset": "0x03D4",
+   "art": "ArtUnc_SuperRunSonic4",
+   "dplc_set": null,
+   "frames": [
+    "superrun_4"
+   ]
+  },
+  {
+   "entry": 71,
+   "offset": "0x03E2",
+   "art": "ArtUnc_QuickDashFrame1",
+   "dplc_set": null,
+   "frames": [
+    "peel_1"
+   ]
+  },
+  {
+   "entry": 72,
+   "offset": "0x03F0",
+   "art": "ArtUnc_QuickDashFrame2",
+   "dplc_set": null,
+   "frames": [
+    "peel_2"
+   ]
+  },
+  {
+   "entry": 73,
+   "offset": "0x03FE",
+   "art": "ArtUnc_QuickDashFrame3",
+   "dplc_set": null,
+   "frames": [
+    "peel_3"
+   ]
+  },
+  {
+   "entry": 74,
+   "offset": "0x040C",
+   "art": "ArtUnc_QuickDashFrame4",
+   "dplc_set": null,
+   "frames": [
+    "peel_4"
+   ]
+  }
+ ]
+}

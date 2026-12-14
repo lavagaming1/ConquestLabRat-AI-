@@ -1,0 +1,47 @@
+{
+ "image": "skorp.png",
+ "frames": {
+  "skorp_0": {
+   "x": 82,
+   "y": 0,
+   "w": 41,
+   "h": 25,
+   "ox": 21,
+   "oy": 12
+  },
+  "skorp_1": {
+   "x": 41,
+   "y": 0,
+   "w": 40,
+   "h": 26,
+   "ox": 20,
+   "oy": 13
+  },
+  "skorp_2": {
+   "x": 0,
+   "y": 0,
+   "w": 40,
+   "h": 27,
+   "ox": 20,
+   "oy": 14
+  },
+  "skorp_3": {
+   "x": 141,
+   "y": 0,
+   "w": 8,
+   "h": 8,
+   "ox": 4,
+   "oy": 4
+  },
+  "skorp_4": {
+   "x": 124,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "ox": 8,
+   "oy": 8
+  }
+ },
+ "night_image": "skorp.night.png",
+ "cave_image": "skorp.cave.png"
+}

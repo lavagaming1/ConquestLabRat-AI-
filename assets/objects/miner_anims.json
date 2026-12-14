@@ -1,0 +1,6 @@
+{
+ "_about": "The Angry Miner (s2.asm ~34150).  'ticks' is how many frames a picture stays (the asm stores delay = ticks - 1).  walk = AVZMinersAnimationScripts (BadAssDynamite: delay $C), wheel = MinerWheleAnimation (delay 4), dynamite = HardIronDynamite (delay 3).  The scripts all end in $FF = start again.",
+ "walk":     {"ticks": 13, "frames": ["miner_0", "miner_1", "miner_2"]},
+ "wheel":    {"ticks": 5,  "frames": ["miner_6", "miner_7", "miner_8", "miner_9"]},
+ "dynamite": {"ticks": 4,  "frames": ["miner_27", "miner_28", "miner_29", "miner_30"]}
+}

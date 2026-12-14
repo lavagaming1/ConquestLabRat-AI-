@@ -1,0 +1,33 @@
+{
+ "_about": "Ani_obj08 (s2.asm ~44113).  'ticks' = the asm delay + 1.  The picture names are the exported frames: dust_10 is mapping frame $A, dust_16 is $10, dust_17 is $11 ... dust_20 is $14 (the exporter counts in decimal).  'blank' is a picture that is not in the sheet = draw nothing (the asm's empty frame 0).  Animation 1 of the asm is the water splash - Arid Valley has no water, so it is not here.",
+ "null": {
+  "ticks": 32,
+  "frames": [
+   "blank"
+  ]
+ },
+ "_about_dash": "Obj08Ani_Dash: 1, $A, $B, $C, $D, $E, $F, $10, $FF  -  the spin dash dust: seven pictures, 2 ticks each, round and round.",
+ "dash": {
+  "ticks": 2,
+  "frames": [
+   "dust_10",
+   "dust_11",
+   "dust_12",
+   "dust_13",
+   "dust_14",
+   "dust_15",
+   "dust_16"
+  ]
+ },
+ "_about_skid": "Obj08Ani_Skid: 3, $11, $12, $13, $14, $FC  -  one puff left behind by skidding or running: four pictures, 4 ticks each, then the $FC end code (next routine = delete).",
+ "skid": {
+  "ticks": 4,
+  "frames": [
+   "dust_17",
+   "dust_18",
+   "dust_19",
+   "dust_20"
+  ],
+  "loop": "hold"
+ }
+}

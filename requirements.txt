@@ -1,0 +1,3 @@
+pygame>=2.0
+numpy>=1.20      # the sound chips (audio/) are calculated with numpy; without it the game runs without sound
+Pillow>=9.0      # only for tools/ and tests/ - the game itself does not need it

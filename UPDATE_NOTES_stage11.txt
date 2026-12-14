@@ -1,0 +1,121 @@
+STAGE 11 - 24 zones ($00-$17), each in a folder of its own that your editors open; a zone box and "Save the layer as PNG" in the level editor
+(this zip is the WHOLE project)
+==========================================================================================================================================
+
+Extract it into a NEW folder.   python main.py   runs the game as before,   python tools/level_editor.py   starts the level editor.
+
+WHAT YOU ASKED FOR, AND HOW I READ IT
+  "at least $18 zones ... each having their own files for the editors (they don't have to be actual levels, they can be test levels)"
+     I read $18 as HEX: 24 zones, $00 - $17.  (If you meant decimal 18, 24 covers it.  If you meant 18 zones PLUS Arid Valley, say so: it is a few rows more.)
+     "their own files for the editors" = every zone has its OWN folder data/<key>/ with the files of an act - the names of data/avz/ - and an S3KLVL.ini.  The level editor lists the zone and opens it, your
+     object editor opens data/<key>/Objects.bin, and nothing you do in one zone can change another.
+  "a feature in the level editor where you can export the entire foreground layer into a png"
+     Level layout screen, right-hand panel, "Save the foreground layer as PNG": the WHOLE layer in ONE file, however big (Arid Valley: 19968 x 3072 pixels).  The same button saves the background, FGF or BGB layer.
+
+WHAT CHANGED, IN SHORT
+  1. levels.py: ZONES has 24 rows.  Zone 0 Arid Valley, zones 1-3 the test zones of stage 10 (scroll, acts, sandbox), zones $04-$17 = 20 NEW flat test zones named after the NATO alphabet:
+        alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango      (zone 4 = alpha ... zone 23 = tango)
+  2. Every zone has its own folder in data/ - also zones 1, 2 and 3, which read Arid Valley's files in stage 10.  A folder is about 90 KB (a COPY of Arid Valley's art, so a change to data/avz/Tiles.bin does
+     not reach the other zones any more - that is what "their own files" means).  Only the three collision files (data/collision/) are still one set for the whole hack, like in your project.
+  3. The level editor: a ZONE BOX at the top left (all 24 zones, in the order of levels.py), and "Save the layer as PNG".
+  4. tools/make_zone.py makes the folder of a zone (a flat floor, or a copy of a level).   tools/make_sandbox.py is gone: make_zone.py writes the same three sandbox files.
+  The physics, the objects, the music and the pictures of Arid Valley are not changed: the physics comparison with the stage 9b zip is byte for byte the same as in stage 10 (below).
+
+THE 24 ZONES
+  python main.py --list              prints them (one line per zone, then the scroll codes of its stage):
+        0  $00  avz       Arid Valley Zone  (1 act: avz1)              act 1 scroll codes: 0 avz, 1 avz_indoor
+        1  $01  scroll    Test Zone 1 - scroll codes  (1 act: scroll1)  0 avz, 1 avz_indoor, 2 locked, 3 drift
+        2  $02  acts      Test Zone 2 - two acts  (2 acts: acts1, acts2)
+        3  $03  sandbox   Test Zone 3 - sandbox  (1 act: sandbox1)      0 avz, 1 locked
+        4  $04  alpha     Test Zone Alpha  (1 act: alpha1)              0 avz, 1 locked
+        ...
+       23  $17  tango     Test Zone Tango  (1 act: tango1)              0 avz, 1 locked
+  python main.py --zone 17   /   --zone 0x11   /   --zone november     all play zone $11 (the number can be decimal, 0x.. hex, or the key;  in a Unix shell write '$11' in quotes)
+  The 20 new zones are all the same flat floor: 64 x 8 chunks (8192 x 1024 pixels: sky, a floor whose surface is at y $200, ground below), ten rings, NO objects (Objects.bin is the 8-byte end entry),
+  Arid Valley's art, two scroll codes (avz and locked), Sonic starts at x $100.  They are places to build in, not levels.
+  In each folder (data/alpha/ ... data/tango/ and data/scroll, acts, sandbox):
+        Tiles.bin  Blocks.unc  Chunks.unc  Palette.bin  PaletteNightBoss.bin  IndexesSKAct1.bin  "Sand Showers from AVZUnc.bin"  Layout.bin  Objects.bin  Rings.bin  S3KLVL.ini
+  Your object editor:   data/alpha/Objects.bin  is a file in its layout (I ran YOUR load_layout and save_file on all 25 levels' files - see CHECKS).   The level editor:   python tools/level_editor.py   and the zone box.
+
+  Turning a test zone into a real one (README: "Turning a test zone into a real one"):
+     files    edit them with the editors.  The level editor saves into data_custom/<key>/ (the game reads that first); copy a file from there over data/<key>/ when you want it to be the real one.
+     row      in levels.py   flat_zone("golf", "Test Zone Golf")   is a whole row; the same row with another name / song / camera limit:   flat_zone("desert", "Desert Zone", columns=96, music="MusicAVZ11")
+     name     rename the FOLDER and the KEY in the row together (data/golf -> data/desert).  The zone keeps its number (the place in the list).  I tried exactly this on a scratch copy: the game loads desert1 from
+              data/desert/, --zone desert / 10 / 0x0a find it, --zone golf is refused, and the editor's zone box says  $0A  desert - Desert Zone.   (The level's name inside the editor is the [section] line of S3KLVL.ini.)
+              If you had saved edits first, data_custom/golf/ and the key golf1 in data_custom/layers.json have to be renamed too - I did not try that part.
+  A NEW zone:   python tools/make_zone.py xyz "Xyz Zone"   makes data/xyz/ and prints the row; put the row at the END of ZONES: it becomes zone 24 ($18).
+     --copy-level   a copy of Arid Valley's whole level instead of the flat floor        --from alpha   art (and level) from another zone's folder     --columns 96   a longer floor     --force   overwrite
+
+THE LEVEL EDITOR
+  Zone box (top left, the first list):  "$0A  golf - Test Zone Golf".  Pick a zone and the page opens THAT folder's layout, art and rings.  A save writes data_custom/<key>/ of the open zone and nothing else.
+     If the open zone has changes you have not saved, picking another zone does nothing but say so (save with Ctrl+S or undo first) - an edit can not land in the wrong zone or vanish silently.
+     The number follows the "Numbers" box (hex or decimal).
+  Save the layer as PNG:  Level layout screen, right-hand panel ("Picture of the foreground layer").  One click, one file:  avz1_foreground.png (19968 x 3072 pixels), alpha1_background.png, avz1_fgf.png ...
+     It is the layer as the GAME draws it, with the palette and the sand picture chosen at the top of the page, and with the edits you have not saved yet.  No grid, rings or collision.
+     "See-through where nothing is drawn" off: those places get colour 0 of the palette (an ordinary picture);  on: they stay empty (a PNG with an alpha channel).   A chunk number the level does not have is left empty.
+     A browser canvas stops at 32767 pixels across and about 268 million pixels in all, and a foreground may be 256 chunks = 32768 pixels across - so the page does NOT draw the picture whole: it makes it one row of
+     chunks at a time, packs each row with the browser's own CompressionStream (zlib) and writes the PNG chunks itself.  That is why the canvas limits do not matter, why the memory it needs is a row of chunks plus the finished file (never the raw picture), and why you need a browser from 2023 on
+     (as far as I know Chrome / Edge 80+, Firefox 113+, Safari 16.4+ have it; I only ran Chromium).  The biggest picture I made: 256 x 72 chunks = 32768 x 9216 pixels (302 million), 21 MB, about 6 seconds in headless Chromium here.
+
+NOT DONE, and I would rather say it than have you find it
+  * The 20 new zones are flat floors, nothing more.  A zone brings its files, music, start, size and scroll codes - not the objects' art or code a real zone needs (water, bosses ...).
+  * Arid Valley's Act 2 and the cave section are still not in the table (Act 2 loops vertically, the port's camera and collision do not wrap).
+  * I did not try SonLVL on the new S3KLVL.ini files.  They have the header lines and ONE section like data/avz/S3KLVL.ini, with only the lines the level editor reads (tiles, blocks, chunks, layout, palette, objects,
+    rings, colind).  Arid Valley's ini also has colarr1 / colarr2 / angles / objlst lines that point to files this zip does not contain; I left them out of the new ones.  SonLVL may want them.
+  * The ROM question of stage 10 is still open: SpritesLoadManager.asm starts reading with a COUNT WORD and your editor's Objects.bin has none.
+
+IF YOU HAVE EDITS OF YOUR OWN
+  Not changed in this stage - keep yours:
+      game/ (including game/objects/__init__.py with the Masher import line)     audio/     config.py     levels_info.py     main.py     engine/ except zones.py     assets_custom/     data_custom/
+      data/avz/ is not touched at all (Objects.bin, Objects1.1.bin, Act 2 Objects.bin, your Objects.edited.bin ... stay as they are).
+  Merge by hand if you edited the file (take mine if you did not):
+      levels.py     the BOTTOM HALF changed:  new   FILE_KEYS, in_folder(), zone_act(), flat_act(), flat_zone();  the three test acts (scroll, acts, sandbox) read their OWN folders;  ZONES has 24 rows.
+                    The top (AVZ_ACT1 ...) is the same.   !! A zone of YOUR OWN that you added to ZONES in stage 10 had number 4 or higher.  The number is the place in the list, and zones 4-23 are the placeholders now, so
+                    appended at the end your zone would become $18 or more.  To keep its number, REPLACE one placeholder row with yours (e.g. flat_zone("alpha", ...) -> your dict, and rename / replace data/alpha/).
+      engine/zones.py     zone_number() and find_zone() take 10, $0A and 0x0A;  describe() prints the number in decimal and in $hex.
+      tools/level_editor.py     zone_table(), zone_names(), zone_list(); /api/info sends "zones" and "zone_list".
+      tools/level_editor/     index.html, main.js, state.js, style.css, view_layout.js changed;  export_png.js is NEW.  (If you changed the page yourself, take mine and redo your change.)
+  NEW:      data/scroll/  data/acts/  and  data/alpha ... data/tango (20 folders); data/sandbox/ got the 8 files it did not have (it had Layout.bin, Objects.bin, Rings.bin).  Every zone folder has an S3KLVL.ini.
+            tools/make_zone.py     tools/level_editor/export_png.js     tests/leveledit_zones_png_checks.py     UPDATE_NOTES_stage11.txt
+  CHANGED:  levels.py  engine/zones.py  tools/level_editor.py  tools/level_editor/{index.html,main.js,state.js,style.css,view_layout.js}  tests/{zone_checks.py,leveledit_checks.py,leveledit_js_checks.mjs}  README.md  CLAUDE.md
+  REMOVED:  tools/make_sandbox.py
+  KEPT:     UPDATE_NOTES_stage10.txt (the object file and the scroll codes are explained there and still true; where it speaks of tools/make_sandbox.py or says the editor has no zone switcher, this file is newer)
+  Easiest: extract into a new folder, then copy your own files / folders over from the old one.
+
+THINGS TO KNOW
+  * python main.py with no option starts exactly what it started before (Arid Valley Act 1).
+  * Zones 1 and 2 (scroll, acts) were "Arid Valley's files with another table row" in stage 10; they are copies in their own folders now.  Their layouts, objects and rings are Arid Valley's, byte for byte.
+  * data/sandbox/Layout.bin, Objects.bin and Rings.bin are the same bytes as in stage 10.
+  * The editor's page header stays on one line from about 1366 pixels wide upward; on a narrower window it wraps to two lines (nothing is lost).
+
+WHAT I COULD NOT TEST
+  * Your ROM, and SonLVL on any of this.
+  * A real Pygame window: everything ran against my Pillow stand-in for pygame, as in all earlier stages.
+  * The zone box and the PNG export in Firefox or Safari (Chromium only), and what the page says in a browser that has no CompressionStream (the message is written, I did not run an old browser).
+  * A PNG of the very biggest layer the editor allows (256 x 256 chunks = 32768 x 32768 pixels, a billion pixels: about 3 GB of raw pixels to pack).  The biggest I ran is 256 x 72.
+  * Objects: the new zones have none.  Objects of other zones: the only object files I have are Arid Valley's.
+
+CHECKS  (run from the project folder; all passed on the final files, one suite at a time)
+  python tests/zone_checks.py        27 checks   (the 24 zones and their folders, make_zone.py, every level loads and runs, YOUR ObjEditorFinal.py on all 25 Objects.bin files, a new zone, the editor's zone list; and all of stage 10's)
+  python tests/objformat_checks.py   16 checks   (the layout; your editor's own load_layout / save_file on the shipped files and on random files; fix_objects.py; show_objects.py; the manager)
+  python tests/leveledit_zones_png_checks.py   6 checks   (NEW, Chromium: the zone box; saves stay in their zone; the PNG of the whole foreground equals the game's own picture pixel for pixel, a 32768 x 9216 layer too)
+  python tests/leveledit_js_checks.py   66 (one new: the PNG writer, read back with zlib)     python tests/leveledit_checks.py   11     python tests/leveledit_browser_checks.py   28
+  python tests/object_checks.py      154 checks    python tests/debug_checks.py    python tests/loader_checks.py   (5)       python tests/wide_checks.py   (19)
+  python tests/band_checks.py        17            python tests/silhouette_checks.py   21        python tests/sprite_rotation_checks.py   11
+  python tests/sound_checks.py       32            python tests/audio_checks.py   32           python tests/mp3_checks.py   35
+  python tests/importer_checks.py    15            python tests/importer_js_checks.py    9     python tests/importer_browser_checks.py    13
+  python tests/fuzz_run.py 700 --sound   146 starts, 102,200 frames, 0 runs crashed          python tests/record_run.py   2,181 frames of the real game loop, 0 underruns
+  All of them passed, one suite at a time, with   OBJ_EDITOR=<the ObjEditorFinal.py you uploaded>   set.  Without that variable (and without the file next to the project) the objformat check says SKIPPED for your real file,
+  and zone_checks says on its line that only my line-for-line copy of your reader ran - it does not claim more than it did.   To run it on YOUR machine:   OBJ_EDITOR=C:\path\ObjEditorFinal.py python tests/zone_checks.py
+
+  I broke the new code on purpose 5 times (one line each) and every one made a check fail:  the PNG's red and blue swapped;  its backdrop colour made black;  the last row of chunks not written (the file then has 2944 rows
+  of 3072);  one bit of one IDAT checksum flipped;  the zone box's "unsaved changes" guard switched off (the page left the zone and dropped the edit).  Each file was put back and compared with the original afterwards.
+  (A first version of one zone check was too loose - "A and B and C or D" let a wrong tile count through - and I tightened it before this run; the strict one found that I had compared against the wrong ring count.)
+
+THE PHYSICS COMPARISON
+  tests/physics_trace.py recorded this folder (Arid Valley, 1500 frames in each of 10 places, scripted inputs) and compared the file with the one recorded from the stage 9b zip:  "IDENTICAL: 15000 frames in 10 places (physics numbers every
+  frame, a picture fingerprint every 30th frame)"  - and the same with --physics-only: "PHYSICS IDENTICAL ... the number of live objects differs in 0 frames and 0 of 500 picture fingerprints differ".  The two result files have the same md5.
+  Arid Valley is zone 0 and its files were not touched, so this is what I expected; it is not a test of the new zones (those have no objects and a flat floor).
+
+NEXT
+  Tell me what the 20 test zones should become (names, which scroll codes, objects), and I will fill the table in.  Tell me if the ROM wants the count word.
