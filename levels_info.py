@@ -14,6 +14,7 @@ OBJECT_NAMES = {
     0x22: "ShadowSonic",         0x23: "S4Boss",             0x38: "Quicksand",
     0x3F: "SpringVine",          0x43: "SwingPlatform",      0x94: "Skorp",
     0x95: "Sandworm",            0x9E: "Caterpede",          0xA0: "Caterpillar",
+    0x61: "Masher",
 }
 
 

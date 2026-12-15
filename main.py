@@ -25,6 +25,8 @@ Controls
     python main.py --record-sound out.wav   plays silently and writes what the game WOULD play to out.wav when you quit
                                             (to hear the sound without a sound card, or to tell whether a problem is in the
                                             music code or in the speakers)
+    python main.py --crash-test             an error on purpose: shows what a crash looks like on your computer (crashlog.py: crash_log.txt + a message box)
+    python main.py --hang-test              an endless loop on purpose: crash_log.txt + a message box say where the game is stuck, after crashlog.HANG_SECONDS
 
 The file is short on purpose - the game itself lives in game/world.py (what happens each frame) and
 game/render.py (how it is drawn).  This file only opens the window, feeds the keyboard to the pad and
@@ -38,6 +40,7 @@ GAME_MODE_LEVEL_SELECT (the zone list of game/levelselect.py; `tick_level_select
 The level select writes it, `start_zone` reads it and starts that level.  The special stage keeps the level it was started from, frozen, and goes
 back to it.  A title screen would be one more number, one more `tick_...` method and one more row of MODE_TICKS.
 """
+import crashlog                                 # FIRST of all imports: from here on an error anywhere - also in a file imported below - is saved in crash_log.txt and shown
 import multiprocessing
 import os
 import sys
@@ -387,8 +390,10 @@ class Game:
         self.screen = pygame.display.set_mode((W * SCALE, H * SCALE), flags)
 
     def run(self):
+        crashlog.watch()                            # (a game that stops answering is reported too: crashlog.py)
         try:
             while self.running:
+                crashlog.beat()
                 self.tick()
                 self.clock.tick(config.FPS)
         finally:
@@ -460,7 +465,8 @@ def special_stage_option(argv):
 
 
 def main():
-    """Run the game; if anything crashes, save the details to crash_log.txt so they are easy to send me."""
+    """Run the game; if anything crashes, crashlog.py saves the details to crash_log.txt and shows them (the errors that happen before this
+    function runs - a typo in a file that is imported at the top - are caught by crashlog.py's own hook)."""
     if "--list" in sys.argv:
         print("The zones of levels.py (the number is the zone number; python main.py --zone N --act N plays one):")
         print("\n".join(zones.describe(levels.ZONES, levels.LEVELS)))
@@ -470,20 +476,15 @@ def main():
                     special_stage=special_stage_option(sys.argv))
         print("Press L in a level for the level select (python main.py --level-select opens it at the start).")
         game.start_audio()
+        if "--crash-test" in sys.argv:              # (see what a crash looks like on this computer)
+            raise RuntimeError("this is only a test of the crash report - nothing is wrong with the game")
+        if "--hang-test" in sys.argv:               # (the same for an endless loop: the report comes after crashlog.HANG_SECONDS seconds)
+            crashlog.watch()
+            while True:
+                pass
         game.run()
     except Exception:
-        import platform
-        import traceback
-        text = traceback.format_exc()
-        version = getattr(getattr(pygame, "version", None), "ver", "?")
-        try:
-            with open(os.path.join(HERE, "crash_log.txt"), "w", encoding="utf-8") as fh:
-                fh.write("Python %s, pygame %s, %s\n\n%s" % (platform.python_version(), version, platform.platform(), text))
-        except OSError:
-            pass
-        sys.stderr.write(text)
-        sys.stderr.write("\nThe game crashed.  The details were saved in crash_log.txt - send me that file.\n")
-        pygame.quit()
+        crashlog.crashed(*sys.exc_info(), cleanup=pygame.quit)
         sys.exit(1)
 
 

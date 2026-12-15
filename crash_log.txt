@@ -1,0 +1,34 @@
+==============================================================================================================
+2026-12-16 01:16:04  -  the game crashed
+Python 3.13.14, pygame 2.6.1, Windows-11-10.0.22621-SP0
+command: C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py
+
+LOOK HERE FIRST:  game/objects/Masher.py, line 44:  self.rotateReverseMasher()  # basically a jmp but you can keep stacking on it
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py", line 485, in main
+    game.run()
+    ~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py", line 397, in run
+    self.tick()
+    ~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py", line 297, in tick
+    getattr(self, self.MODE_TICKS[self.game_mode])()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py", line 320, in tick_level
+    self.world.step()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\world.py", line 148, in step
+    self.objects.update()                       # Process_Sprites: run every object (Sonic first)
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\objmanager.py", line 194, in update
+    obj.update()
+    ~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\objbase.py", line 123, in update
+    self.code()
+    ~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\objects\Masher.py", line 44, in run
+    self.rotateReverseMasher()  # basically a jmp but you can keep stacking on it
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Masher' object has no attribute 'rotateReverseMasher'
+

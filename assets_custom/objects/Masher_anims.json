@@ -1,0 +1,10 @@
+{
+ "_about": "Made with the sprite importer: every frame is shown for `ticks` ticks (1 tick = 1/60 s).",
+ "idle": {
+  "ticks": 6,
+  "frames": [
+   "frame_0",
+   "frame_1"
+  ]
+ }
+}

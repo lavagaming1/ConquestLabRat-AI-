@@ -103,4 +103,5 @@ from game.objects import (  # noqa: E402,F401
     sandworm,
     wackyhang,
     wormboss,
+    Masher,
 )
