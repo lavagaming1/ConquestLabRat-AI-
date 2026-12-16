@@ -1,10 +1,12 @@
 // Step 3 - Animations: lists of frames with a speed.  The preview plays them with the game's own timing (animplayer.js is a copy of
 // engine/sprites.py ObjAnimator): 1 tick = 1/60 of a second, a frame is shown for `ticks` ticks.
+import { bestShift, LINE_UP_METHODS, lineUpFrames, moveWords, percent } from './align.js';
 import { buildAnimations, Player } from './animplayer.js';
 import { animsToJson, newAnimation } from './sheetio.js';
-import { clear, h, thumb } from './dom.js';
+import { canvasOf, clear, h, svg, thumb, tintedCanvas } from './dom.js';
+import { TINTS } from './origin_editor.js';
 import { numberField } from './widgets.js';
-import { ANIM_RE, changed, onChange, state, toast, uniqueName } from './store.js';
+import { ANIM_RE, changed, onChange, rememberOrigins, snapshotOrigins, state, toast, undoLabel, undoOrigins, uniqueName } from './store.js';
 
 const TICK_MS = 1000 / 60;
 
@@ -18,9 +20,14 @@ export function mountAnims(root) {
 
   // ---- the preview --------------------------------------------------------------------------------------------------------------
   const stageCanvas = h('canvas');
-  const stage = h('div', { class: 'stage checker' }, stageCanvas);
+  const guideSvg = svg('svg', {});                               // the guide lines over the picture: thin, whatever the zoom
+  const stage = h('div', { class: 'stage checker' }, stageCanvas, guideSvg);
   const status = h('span', { class: 'muted small mono' });
   let player = null, playing = true, running = false, last = 0, acc = 0, shownKey = '', stepEls = [], slow = false, showOrigin = false;
+  let manual = null;                                             // the step being looked at while paused (null = the preview plays)
+  let guides = false, onion = false, faint = false;              // preview aids: guide lines, the frame before (tinted), every frame faintly
+  let shownName = null, prevName = null;                         // the frame on the stage, and the one before it, while the preview plays
+  let playButton = null, lineUpMethod = 'overlap';
 
   const current = () => (state.anims && state.anims.list[state.animSelected]) || null;
   const frameNamed = (name) => state.frames.find((f) => f.name === name) || null;
@@ -33,6 +40,8 @@ export function mountAnims(root) {
     } catch (err) { player = null; }
     acc = 0;
     shownKey = '';
+    shownName = null;
+    prevName = null;
   }
 
   function stageSize(a) {
@@ -64,18 +73,70 @@ export function mountAnims(root) {
     stageCanvas.style.height = size.h * size.zoom + 'px';
     const ctx = stageCanvas.getContext('2d');
     ctx.clearRect(0, 0, size.w, size.h);
-    const f = player && player.frame ? frameNamed(player.frame) : null;
-    if (f) {
-      const copy = document.createElement('canvas');
-      copy.width = f.picture.width; copy.height = f.picture.height;
-      copy.getContext('2d').putImageData(new ImageData(f.picture.data, f.picture.width, f.picture.height), 0, 0);
-      ctx.drawImage(copy, size.ox - f.ox, size.oy - f.oy);
+    const f = shownFrame(a);
+    if (faint) for (const other of uniqueFrames(a)) { ctx.globalAlpha = 0.2; ctx.drawImage(canvasOf(other.picture), size.ox - other.ox, size.oy - other.oy); }
+    const before = onion ? frameBefore(a) : null;
+    if (before && before !== f) {                               // the frame before, tinted red, under the one shown
+      ctx.globalAlpha = 0.65;
+      ctx.drawImage(tintedCanvas(before.picture, TINTS.red, 0.55), size.ox - before.ox, size.oy - before.oy);
     }
+    ctx.globalAlpha = 1;
+    if (f) ctx.drawImage(canvasOf(f.picture), size.ox - f.ox, size.oy - f.oy);
     if (showOrigin) {
       ctx.fillStyle = '#ff3b3b';
       ctx.fillRect(size.ox - 1, size.oy, 3, 1);
       ctx.fillRect(size.ox, size.oy - 1, 1, 3);
     }
+    clear(guideSvg);                                            // guide lines through the origin: a part that should stand still, but moves, crosses them
+    guideSvg.setAttribute('viewBox', '0 0 ' + size.w + ' ' + size.h);
+    guideSvg.setAttribute('width', size.w * size.zoom);
+    guideSvg.setAttribute('height', size.h * size.zoom);
+    guideSvg.dataset.guides = guides ? 'on' : 'off';
+    if (guides) guideSvg.append(svg('line', { class: 'guide', x1: 0, y1: size.oy, x2: size.w, y2: size.oy }), svg('line', { class: 'guide', x1: size.ox, y1: 0, x2: size.ox, y2: size.h }));
+  }
+
+  /** the frame on the stage: the step being looked at, or what the preview plays */
+  function shownFrame(a) {
+    if (manual !== null && a.steps[manual]) return frameNamed(a.steps[manual].frame);
+    return player && player.frame ? frameNamed(player.frame) : null;
+  }
+
+  /** the frame shown before the one on the stage (the last step is "before" the first one when the animation starts again) */
+  function frameBefore(a) {
+    if (manual !== null && a.steps[manual]) {
+      const at = manual > 0 ? manual - 1 : (!a.then && a.loop !== 'hold' && a.steps.length > 1 ? a.steps.length - 1 : -1);
+      return at >= 0 ? frameNamed(a.steps[at].frame) : null;
+    }
+    return prevName ? frameNamed(prevName) : null;
+  }
+
+  /** the frames of the animation, each once, in the order they first appear (frames of other sheets cannot be shown, so they are left out) */
+  function uniqueFrames(a) {
+    const out = [];
+    for (const s of a.steps) { const f = frameNamed(s.frame); if (f && !out.includes(f)) out.push(f); }
+    return out;
+  }
+
+  /** look at one step, paused */
+  function lookAt(i) {
+    const a = current();
+    if (!a || !a.steps[i]) return;
+    manual = i;
+    playing = false;
+    if (playButton) playButton.textContent = 'Play';
+    shownKey = '';
+    drawStage();
+    stepEls.forEach((el, n) => { el.classList.toggle('viewing', n === i); el.classList.remove('playing'); });
+    status.textContent = 'looking at step ' + (i + 1) + ' of ' + a.steps.length + ': ' + a.steps[i].frame;
+  }
+
+  /** the step before / after the one shown (from the one that plays, when it plays) */
+  function stepBy(direction) {
+    const a = current();
+    if (!a || !a.steps.length) return;
+    let at = manual;
+    if (at === null) { at = a.steps.findIndex((s) => player && s.frame === player.frame); if (at < 0) at = direction > 0 ? -1 : 0; }
+    lookAt((at + direction + a.steps.length) % a.steps.length);
   }
 
   function tick(now) {
@@ -91,6 +152,7 @@ export function mountAnims(root) {
       const key = player.frame + '|' + player.anim + '|' + player.index;
       if (key !== shownKey) {
         shownKey = key;
+        if (player.frame !== shownName) { prevName = shownName; shownName = player.frame; }
         drawStage();
         const a = current();
         const at = player.anim === a.name ? player.index - 1 : -1;
@@ -181,6 +243,86 @@ export function mountAnims(root) {
 
   function endValue(a) { return a.then ? 'then:' + a.then : a.loop; }
 
+  // ---- does every frame lie on the one before it?  (the same overlap check as on the Frames tab, for the order the animation shows them in) ----
+  const MAX_CHECKS = 40;
+
+  /** every frame, one name per picture shown: walk_0*2, walk_1 -> [walk_0, walk_0, walk_1] */
+  function sequence(a) {
+    const out = [];
+    for (const s of a.steps) for (let i = 0; i < s.count; i++) out.push(s.frame);
+    return out;
+  }
+
+  /** the origins changed (here, not on the Frames tab): show it */
+  function afterOrigins(a, box) {
+    state.dirty = true;
+    renderChecks(a, box);
+    shownKey = '';
+    drawStage();
+  }
+
+  function renderChecks(a, box) {
+    clear(box);
+    const seq = sequence(a);
+    const pairs = [], seen = new Set();
+    const add = (from, to, seam) => {
+      const A = frameNamed(from), B = frameNamed(to);
+      if (!A || !B || A === B || seen.has(from + '>' + to)) return;
+      seen.add(from + '>' + to);
+      pairs.push({ A, B, seam });
+    };
+    for (let i = 1; i < seq.length; i++) add(seq[i - 1], seq[i], false);
+    if (seq.length > 1 && !a.then && a.loop !== 'hold') add(seq[seq.length - 1], seq[Math.min(a.loopFrom || 0, seq.length - 1)], true);   // when it starts again
+    if (!pairs.length) {
+      box.append(h('p', { class: 'muted small', style: { margin: 0 } }, 'Add at least two different frames to the animation and this lists how well each one lies on the one before it.'));
+      return;
+    }
+    const lines = [];
+    let off = 0, unsure = 0;
+    for (const { A, B, seam } of pairs.slice(0, MAX_CHECKS)) {
+      const best = bestShift(B, [A]);
+      let kind, mark, text;
+      if (best.unsure) { kind = 'unsure'; mark = '?'; text = 'too different to judge by overlap (at best ' + percent(best.top) + ')'; unsure++; }
+      else if (best.better) { kind = 'off'; mark = '\u26a0'; text = B.name + '\'s picture should move ' + moveWords(best.shift) + ' (overlap ' + percent(best.current) + ' now, ' + percent(best.score) + ' then)'; off++; }
+      else { kind = 'ok'; mark = '\u2714'; text = 'lined up (overlap ' + percent(best.current) + ')'; }
+      lines.push(h('div', { class: 'align-line', dataset: { state: kind, from: A.name, to: B.name } },
+        h('span', { class: 'verdict' }, mark), h('strong', {}, A.name + ' \u2192 ' + B.name + (seam ? '  (when it starts again)' : '')), h('span', {}, text),
+        best.better ? h('button', { type: 'button', class: 'small', name: 'fix-step', title: 'Move ' + B.name + '\'s origin so that its picture lies where it matches best (this changes every animation that shows ' + B.name + ')',
+          onclick: () => { rememberOrigins('moved ' + B.name, snapshotOrigins([B])); B.ox -= best.shift[0]; B.oy -= best.shift[1]; afterOrigins(a, box); } }, 'Fix') : null));
+    }
+    // (a long animation is only checked as far as the list goes - the summary says so, it must not claim more than was looked at)
+    const cut = pairs.length > MAX_CHECKS, checked = Math.min(pairs.length, MAX_CHECKS);
+    const summary = cut
+      ? (off ? 'Of the first ' + checked + ' changes from one frame to the next, ' + off + ' are not lined up.' : unsure ? 'Nothing is clearly off in the first ' + checked + ' changes, but ' + unsure + ' pairs are too different to judge by overlap.' : 'The first ' + checked + ' changes from one frame to the next are all lined up.')
+      : (off ? off + ' of ' + pairs.length + ' changes from one frame to the next are not lined up.' : unsure ? 'Nothing is clearly off, but ' + unsure + ' pairs are too different to judge by overlap.' : 'Every change from one frame to the next is lined up.');
+    const shown = [h('p', { class: 'small', style: { margin: '0 0 4px' }, dataset: { summary: off ? 'off' : unsure ? 'unsure' : 'ok' } }, summary), ...lines];
+    if (cut) shown.push(h('p', { class: 'muted small' }, '... and ' + (pairs.length - MAX_CHECKS) + ' more changes that are not checked here (the list stops at ' + MAX_CHECKS + ').'));
+    if (off) shown.push(h('p', { class: 'muted small', style: { margin: '6px 0 0' }, dataset: { hint: 'on-purpose' } },
+      '\u26a0 is not always a mistake: a frame that is meant to move (a body that bobs up and down, a jump) is listed too. Fix only the ones that should stand still - "Line up every frame" below moves all of them, the ones that should move included.'));
+    box.append(...shown);
+    const method = h('select', { name: 'lineup-method', title: 'How "line up" decides where a frame goes' },
+      LINE_UP_METHODS.map(([key, label, title]) => h('option', { value: key, title }, label)));
+    method.value = lineUpMethod;
+    method.addEventListener('change', () => { lineUpMethod = method.value; });
+    const run = (mode) => {
+      const frames = uniqueFrames(a);
+      const before = snapshotOrigins(frames);
+      const moved = frames.length > 1 ? lineUpFrames(frames, lineUpMethod, mode) : 0;
+      toast(moved ? moved + (moved === 1 ? ' frame moved.' : ' frames moved.') : 'Nothing to move: the frames already lie where they match best.', moved ? 'good' : 'info');
+      if (moved) { rememberOrigins('moved ' + moved + (moved === 1 ? ' frame' : ' frames'), before); afterOrigins(a, box); }
+    };
+    const undo = () => {
+      const label = undoOrigins();
+      if (label === null) return;
+      toast('Undone: ' + label + '.', 'info');
+      afterOrigins(a, box);
+    };
+    box.append(h('div', { class: 'row tight', style: { marginTop: '8px' } }, h('span', { class: 'muted small' }, 'Line up every frame of this animation by'), method,
+      h('button', { type: 'button', class: 'small', name: 'lineup-chain', title: 'The second frame with the first, the third with the second (as moved), and so on', onclick: () => run('chain') }, 'with the one before it'),
+      h('button', { type: 'button', class: 'small', name: 'lineup-first', title: 'Every frame with the first frame of the animation', onclick: () => run('first') }, 'with the first one'),
+      h('button', { type: 'button', class: 'small', name: 'undo-origins', disabled: !undoLabel(), title: 'Take back the last line-up or fix', onclick: undo }, undoLabel() ? 'Undo: ' + undoLabel() : 'Undo')));
+  }
+
   function renderEditor() {
     clear(editPanel);
     editPanel.hidden = !state.anims;
@@ -219,8 +361,8 @@ export function mountAnims(root) {
       times.addEventListener('input', () => { const v = parseInt(times.value, 10); if (v >= 1) { s.count = v; touchQuiet(); } });
       const own = h('input', { type: 'number', min: 1, max: 600, value: s.ticks === null ? '' : String(s.ticks), placeholder: String(a.ticks === null ? 4 : a.ticks), title: 'Ticks for this frame only (empty = the animation\'s speed)' });
       own.addEventListener('input', () => { const v = parseInt(own.value, 10); s.ticks = v >= 1 ? v : null; touchQuiet(); });
-      const el = h('div', { class: 'step' },
-        h('div', { class: 'pic checker' }, f ? thumb(f.picture, 64) : state.anims.foreign.has(s.frame) ? h('span', { class: 'muted small', title: 'A frame of another sheet: the game plays it, but it cannot be shown here' }, 'other sheet') : h('span', { class: 'bad' }, 'missing')),
+      const el = h('div', { class: 'step' + (manual === i ? ' viewing' : '') },
+        h('div', { class: 'pic checker', title: f ? 'Look at this step on the stage below (paused)' : '', onclick: () => { if (f) lookAt(i); } }, f ? thumb(f.picture, 64) : state.anims.foreign.has(s.frame) ? h('span', { class: 'muted small', title: 'A frame of another sheet: the game plays it, but it cannot be shown here' }, 'other sheet') : h('span', { class: 'bad' }, 'missing')),
         h('div', { class: 'small mono', style: { maxWidth: '84px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, title: s.frame }, s.frame),
         h('div', { class: 'row tight small' }, '×', times),
         h('div', { class: 'row tight small' }, 'ticks', own),
@@ -236,6 +378,11 @@ export function mountAnims(root) {
     const others = [...new Set(a.steps.map((s) => s.frame).filter((n) => state.anims.foreign.has(n) && !frameNamed(n)))];
     if (others.length) editPanel.append(h('p', { class: 'note small' }, 'This animation also plays frames that belong to another sheet (' + others.join(', ') + '). The game shows them; they cannot be previewed here, and you can reorder or retime them but not draw them.'));
 
+    // does every frame lie on the one before it?
+    const checks = h('div', { class: 'align-box', id: 'align-checks' });
+    editPanel.append(h('h3', {}, 'Alignment check'), checks);
+    renderChecks(a, checks);
+
     // the palette
     editPanel.append(h('h3', {}, 'Add a frame'),
       h('div', { class: 'row tight', style: { marginBottom: '6px' } },
@@ -246,13 +393,25 @@ export function mountAnims(root) {
     editPanel.append(palette);
 
     // the preview
-    const play = h('button', { type: 'button', class: 'small', onclick: () => { playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; } }, playing ? 'Pause' : 'Play');
+    const play = h('button', { type: 'button', class: 'small', name: 'play', onclick: () => {
+      playing = !playing;
+      if (playing) { manual = null; stepEls.forEach((el) => el.classList.remove('viewing')); }
+      play.textContent = playing ? 'Pause' : 'Play';
+    } }, playing ? 'Pause' : 'Play');
+    playButton = play;
+    const aid = (label, title, value, set) => h('label', { class: 'inline small', title }, h('input', { type: 'checkbox', checked: value, onchange: (e) => { set(e.target.checked); shownKey = ''; drawStage(); } }), label);
     editPanel.append(h('h3', {}, 'Preview (the game\'s own timing, 60 ticks a second)'),
       h('div', { class: 'row tight', style: { marginBottom: '6px' } }, play,
-        h('button', { type: 'button', class: 'small', onclick: () => { restartPlayer(); playing = true; play.textContent = 'Pause'; } }, 'Restart'),
+        h('button', { type: 'button', class: 'small', onclick: () => { restartPlayer(); manual = null; stepEls.forEach((el) => el.classList.remove('viewing')); playing = true; play.textContent = 'Pause'; } }, 'Restart'),
+        h('button', { type: 'button', class: 'small', name: 'step-back', title: 'Pause and show the step before', onclick: () => stepBy(-1) }, '\u25c0 Step'),
+        h('button', { type: 'button', class: 'small', name: 'step-forward', title: 'Pause and show the next step', onclick: () => stepBy(1) }, 'Step \u25b6'),
         h('label', { class: 'inline small' }, h('input', { type: 'checkbox', checked: slow, onchange: (e) => { slow = e.target.checked; } }), 'slow motion (¼)'),
         h('label', { class: 'inline small' }, h('input', { type: 'checkbox', checked: showOrigin, onchange: (e) => { showOrigin = e.target.checked; shownKey = ''; drawStage(); } }), 'show the origin'),
         status),
+      h('div', { class: 'row tight', style: { marginBottom: '6px' } }, h('span', { class: 'muted small' }, 'Check by eye:'),
+        aid('guide lines', 'Thin lines through the origin. A part that should stand still must not cross them from one frame to the next.', guides, (v) => { guides = v; }),
+        aid('the frame before (red)', 'The frame shown before this one, tinted red, behind it', onion, (v) => { onion = v; }),
+        aid('every frame, faintly', 'All frames of the animation on top of each other. A body that is lined up looks solid, one that is not looks doubled.', faint, (v) => { faint = v; })),
       stage);
   }
 

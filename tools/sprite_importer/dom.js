@@ -60,6 +60,16 @@ export function canvasCopy(picture, cssW, cssH) {
   return canvas;
 }
 
+/** a NEW canvas with the picture painted over with `rgb` ([r, g, b]) at `strength` (0..1): the shape stays, its colours turn toward the tint */
+export function tintedCanvas(picture, rgb, strength, cssW, cssH) {
+  const canvas = canvasCopy(picture, cssW, cssH);
+  const ctx = canvas.getContext('2d');
+  ctx.globalCompositeOperation = 'source-atop';
+  ctx.fillStyle = 'rgba(' + rgb.join(',') + ',' + strength + ')';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 /** A thumbnail: the picture scaled to fit a box of `size` CSS pixels. */
 export function thumb(picture, size, className = 'thumb') {
   const zoom = Math.max(1 / 8, Math.min(size / picture.width, size / picture.height));

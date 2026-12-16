@@ -18,8 +18,8 @@ REGISTRY = {}
 
 def register(obj_id):
     def decorate(cls):
-        cls.obj_id = obj_id
-        REGISTRY[obj_id] = cls
+        cls.obj_id = obj_id # oh ? clears object id 
+        REGISTRY[obj_id] = cls # cls ?? 
         return cls
     return decorate
 
@@ -103,5 +103,5 @@ from game.objects import (  # noqa: E402,F401
     sandworm,
     wackyhang,
     wormboss,
-    Masher,
+    Masher,Buzzer 
 )

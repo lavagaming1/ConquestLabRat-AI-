@@ -120,17 +120,40 @@ label.inline { display: inline-flex; gap: 6px; align-items: center; }
 .editor { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; max-height: 56vh; background: var(--panel-2); }
 .editor .stack { position: relative; margin: 8px; cursor: crosshair; touch-action: none; }
 .editor .stack canvas { position: absolute; }
+.editor .stack.move-picture { cursor: grab; }
+.editor .stack.move-picture.grabbing { cursor: grabbing; }
 .cross line { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .cross circle { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .pixgrid line { stroke: rgba(128, 140, 160, .35); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .outline { fill: none; stroke: var(--warn); stroke-dasharray: 3 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
 
+/* ---- aligning frames: the numbers under the picture, the legend, the check of an animation ---- */
+.align-box { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); }
+.align-line { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: baseline; margin-top: 5px; }
+.align-line .verdict { font-weight: 700; min-width: 1.2em; }
+.align-line > span:not(.verdict) { flex: 1 1 16em; min-width: 0; }
+.align-line > button { flex: 0 0 auto; }
+.align-line[data-state="ok"] .verdict { color: var(--good); }
+.align-line[data-state="off"] .verdict { color: var(--warn); }
+.align-line[data-state="unsure"] .verdict { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 6px; }
+.swatch.key { width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
+.swatch.red, .swatch.only-other { background: rgb(255, 70, 70); }
+.swatch.blue { background: rgb(70, 140, 255); }
+.swatch.same { background: rgb(128, 138, 158); }
+.swatch.differ { background: rgb(242, 184, 75); }
+.swatch.only-this { background: rgb(76, 195, 138); }
+
 /* ---- animations ---- */
 .stage { position: relative; display: inline-block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .stage canvas { display: block; image-rendering: pixelated; }
+.stage svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.stage svg .guide { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .85; }
 .steplist { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
 .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 92px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); font-size: 11px; }
 .step.playing { border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
+.step.viewing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.step .pic { cursor: pointer; }
 .step input { width: 44px; padding: 2px 4px; font-size: 12px; }
 .step .pic { display: flex; align-items: center; justify-content: center; width: 72px; height: 54px; }
 .step .tools { display: flex; gap: 2px; }

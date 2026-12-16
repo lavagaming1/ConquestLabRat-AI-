@@ -1,6 +1,6 @@
 """Masher: shows its animation and does nothing else (yet)."""
-from engine.sprites import ObjAnimator
-from game.objbase import GameObject
+from engine.sprites import ObjAnimator # calls animatesprites 
+from game.objbase import GameObject    #
 from game.objects import register
 
 
@@ -21,7 +21,8 @@ class Masher(GameObject):
         self.y_vel = -0x600 #ok set flag 
         self.routine = 0x0
         self.rotation = 0x0    
-        self.RotateCount = 0x0         
+        self.RotateCount = 0x0
+        self.collision_flags = 0x9         
        
       
 #----------------------------------------------------------------------------------------------------------

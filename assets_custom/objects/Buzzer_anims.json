@@ -1,0 +1,36 @@
+{
+ "_about": "Made with the sprite importer: every frame is shown for `ticks` ticks (1 tick = 1/60 s).",
+ "idle": {
+  "ticks": 6,
+  "frames": [
+   "frame_0*2",
+   "frame_1*3"
+  ]
+ },
+ "Shooter": {
+  "ticks": 6,
+  "frames": [
+   "frame_2"
+  ]
+ },
+ "SmallFire": {
+  "ticks": 6,
+  "frames": [
+   "frame_3",
+   "frame_4"
+  ]
+ },
+ "Misstle": {
+  "ticks": 6,
+  "frames": [
+   {
+    "frame": "frame_5",
+    "ticks": 7
+   },
+   {
+    "frame": "frame_6",
+    "ticks": 5
+   }
+  ]
+ }
+}

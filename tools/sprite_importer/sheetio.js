@@ -4,7 +4,7 @@ import { shelfPack } from './atlas.js';
 import { parseStep, stepToJson } from './animplayer.js';
 import { decodeImage, encodePng, paste } from './dom.js';
 import { cropPicture, darkenPicture, newPicture } from './pixels.js';
-import { changed, makeFrame, naturalCompare, problems, state, toast } from './store.js';
+import { changed, clearOriginUndo, makeFrame, naturalCompare, problems, state, toast } from './store.js';
 
 const KNOWN_KEYS = new Set(['image', 'night_image', 'cave_image', 'frames']);
 
@@ -15,6 +15,7 @@ export function startNew() {
     dir: state.dir || 'objects', name: '', existing: null, frames: [], extra: {}, anims: null, selected: [], activeId: null, animSelected: 0, lastSave: null,
     night: { mode: 'same', amount: 55 },
   });
+  clearOriginUndo();
   changed('sheet', false);
 }
 
@@ -78,6 +79,7 @@ export async function openSheet(key, from) {
     extra: Object.fromEntries(Object.entries(base.doc).filter(([k]) => !KNOWN_KEYS.has(k))),
     anims, selected: frames.length ? [frames[0].id] : [], activeId: frames.length ? frames[0].id : null, animSelected: 0, lastSave: null, night: { mode: 'same', amount: 55 },
   });
+  clearOriginUndo();
   changed('sheet', false);
 }
 

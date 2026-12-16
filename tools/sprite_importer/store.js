@@ -110,6 +110,26 @@ export function matchingOrigin(frame, picture) {
   return [Math.round((old.ox / old.picture.width) * picture.width), Math.round((old.oy / old.picture.height) * picture.height)];
 }
 
+// ---- undo for the buttons that move many origins at once ------------------------------------------------------------------------
+const originUndo = [];            // newest last: { label, saved: [[frame, ox, oy], ...] }
+/** the origins of `frames` as they are right now - take it BEFORE a button changes them */
+export const snapshotOrigins = (frames) => [...new Set(frames)].map((f) => [f, f.ox, f.oy]);
+/** keep a snapshot, so that the change can be undone; `label` says what is undone ("moved 3 frames") */
+export function rememberOrigins(label, saved) {
+  originUndo.push({ label, saved });
+  if (originUndo.length > 30) originUndo.shift();
+}
+/** what the next undo would take back, or null */
+export const undoLabel = () => (originUndo.length ? originUndo[originUndo.length - 1].label : null);
+/** puts the origins back that the last rememberOrigins() kept; returns its label, or null when there is nothing to undo */
+export function undoOrigins() {
+  const last = originUndo.pop();
+  if (!last) return null;
+  for (const [frame, ox, oy] of last.saved) if (state.frames.includes(frame)) { frame.ox = ox; frame.oy = oy; }
+  return last.label;
+}
+export function clearOriginUndo() { originUndo.length = 0; }
+
 // ---- what is wrong with the sheet right now ------------------------------------------------------------------------------------
 /** [{ step: 'frames', text }] - everything that would make the save fail (the server checks the same things again) */
 export function problems() {

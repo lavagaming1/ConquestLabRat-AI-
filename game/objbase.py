@@ -120,7 +120,7 @@ class GameObject:
 
     def update(self):
         """Called once per frame by the object manager."""
-        self.code()
+        self.code() # what does this do ? 
 
     def delete(self):
         """Delete_Current_Sprite: remove for good.  The layout entry stays marked as loaded, so it does not
@@ -206,3 +206,9 @@ class GameObject:
             return None
         w, h = TOUCH_SIZES[min(self.collision_flags & 0x3F, len(TOUCH_SIZES) - 1)]
         return self.x - w, self.y - h, self.x + w, self.y + h
+    def O4bChkScreen(self):
+        if  (self.x - self.world.sonic.x) >= 0x128:
+             self.unload()
+            # ok ok so here it should un load child sprite as well    
+             self.Flame.unload()            
+             return # i wan this routine in the buzzer file ?? 
