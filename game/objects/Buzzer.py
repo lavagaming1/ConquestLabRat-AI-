@@ -78,6 +78,7 @@ class Buzzer(GameObject):
              if self.x_distance < 0x28 or self.x_distance > 0x30:
                 return   
              else: 
+                 
                  # if self.x_distance > 0: # is this positive ? 
                                  # Obj4B_PlayerIsLeft # idk ho to do this check specifically   
        

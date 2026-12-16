@@ -1,0 +1,18 @@
+==============================================================================================================
+2026-12-17 00:42:25  -  the game crashed
+Python 3.13.14, pygame 2.6.1, Windows-11-10.0.22621-SP0
+command: C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py
+
+LOOK HERE FIRST:  game/objbase.py, line 213:  self.Flame.unload()
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\main.py", line 56, in <module>
+    from game.debug import Debug
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\debug.py", line 38, in <module>
+    from game.objects import REGISTRY, create_from_entry
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\objects\__init__.py", line 14, in <module>
+    from game.objbase import GameObject
+  File "C:\Users\Admin\Desktop\Conquest PyGame\ConquestLabRat (AI)\game\objbase.py", line 213
+    self.Flame.unload()  
+IndentationError: unexpected indent
+

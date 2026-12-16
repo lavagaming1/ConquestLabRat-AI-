@@ -207,8 +207,8 @@ class GameObject:
         w, h = TOUCH_SIZES[min(self.collision_flags & 0x3F, len(TOUCH_SIZES) - 1)]
         return self.x - w, self.y - h, self.x + w, self.y + h
     def O4bChkScreen(self):
-        if  (self.x - self.world.sonic.x) >= 0x128:
-             self.unload()
+        if abs(self.x - self.world.sonic.x) >= 0x128:     # was: (self.x - self.world.sonic.x) >= 0x128
+             self.unload()    
             # ok ok so here it should un load child sprite as well    
              self.Flame.unload()            
              return # i wan this routine in the buzzer file ?? 
